@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShipShield — Legal, Terms of Use, Privacy &amp; Refund Policy</title>
+  <meta name="description" content="Terms of Use, Limitation of Liability, Authorized Testing Policy, 14-Day Refund Policy, Privacy Policy, and Trademark Notice for ShipShield v1.0.0." />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <style>
+    :root {
+      --bg-obsidian: #070B14;
+      --bg-slate: #0C1322;
+      --ink-titanium: #F1F5F9;
+      --ink-steel: #94A3B8;
+      --ink-dim: #64748B;
+      --emerald: #10B981;
+      --hairline: rgba(148, 163, 184, 0.16);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-obsidian);
+      color: var(--ink-titanium);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--emerald); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .topbar {
+      border-bottom: 1px solid var(--hairline);
+      padding: 18px 24px;
+      background: rgba(7, 11, 20, 0.9);
+      position: sticky;
+      top: 0;
+    }
+    .topbar-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .back-link {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-titanium);
+      border: 1px solid var(--hairline);
+      padding: 7px 13px;
+      border-radius: 6px;
+    }
+    .back-link:hover { border-color: var(--emerald); text-decoration: none; }
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+    h1 {
+      font-size: clamp(26px, 4vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 8px;
+    }
+    .updated {
+      font-size: 13px;
+      color: var(--ink-dim);
+      margin-bottom: 36px;
+    }
+    .card {
+      background: var(--bg-slate);
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      padding: 26px 28px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--ink-titanium);
+    }
+    p, li {
+      font-size: 14.5px;
+      color: var(--ink-steel);
+      margin-bottom: 10px;
+    }
+    ul { padding-left: 20px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      color: var(--ink-titanium);
+      background: rgba(148, 163, 184, 0.12);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    footer {
+      border-top: 1px solid var(--hairline);
+      text-align: center;
+      padding: 28px 24px;
+      font-size: 12.5px;
+      color: var(--ink-dim);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./" aria-label="ShipShield Home">
+        <img src="./assets/logo-full.svg" alt="ShipShield" width="150" height="30" />
+      </a>
+      <a href="./" class="back-link">&larr; Back to ShipShield</a>
+    </div>
+  </header>
+
+  <main>
+    <h1>Legal, Terms of Use &amp; Policies</h1>
+    <p class="updated">Effective Date: December 29, 2026 &bull; Contact: <a href="mailto:nuhennigsn@gmail.com">nuhennigsn@gmail.com</a></p>
+
+    <section class="card" id="terms">
+      <h2>1. Commercial Software License Summary</h2>
+      <p>Purchasing ShipShield grants a perpetual, non-exclusive, royalty-free license to version 1.x under the tier selected at checkout:</p>
+      <ul>
+        <li><strong>Indie Founder License ($29 USD):</strong> Covers one (1) individual developer across unlimited personal and commercial repositories owned or operated by that developer, plus unlimited deployment of <code>hardening-kit/</code> templates.</li>
+        <li><strong>Agency &amp; White-Label Audit License ($59 USD):</strong> Covers up to ten (10) team members within a single agency or studio, including full commercial rights to generate, brand (<code>--white-label</code>), and deliver Security Audit Reports and <code>hardening-kit/</code> remediation modules to unlimited third-party clients.</li>
+        <li><strong>Restrictions:</strong> You may not redistribute, publish publicly, or resell the ShipShield CLI scanner source code (<code>bin/</code> and <code>src/</code>) as a standalone competing scanner product.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="liability">
+      <h2>2. Security Tool Disclaimer &amp; Limitation of Liability</h2>
+      <p>ShipShield is a static code, SQL migration, and surface security auditing aid provided <strong>&ldquo;AS IS&rdquo;</strong>, without warranty of any kind, express or implied, including merchantability, fitness for a particular purpose, or non-infringement.</p>
+      <p>Passing an automated ShipShield scan (including a <code>100/100 Grade A+</code> score) reduces common high-impact misconfigurations—such as missing Supabase Row-Level Security, unauthenticated LLM routes, unverified webhooks, and leaked secrets—but <strong>does not constitute formal security certification, legal compliance advice, or a guarantee against all vulnerabilities, data breaches, or third-party cloud/API charges</strong>.</p>
+      <p>To the maximum extent permitted by applicable law, ShipShield and its author shall not be liable for any indirect, incidental, consequential, or special damages, loss of profits, API billing overages, or data loss arising from the use or inability to use the software. Total aggregate liability shall not exceed the amount actually paid for the license.</p>
+    </section>
+
+    <section class="card" id="authorized-use">
+      <h2>3. Authorized Testing Only (<code>shipshield probe</code>)</h2>
+      <p>While <code>shipshield scan</code> runs 100% offline on local files, the optional <code>shipshield probe &lt;url&gt;</code> command sends passive HTTP <code>GET</code> requests to inspect public deployment headers and exposed files.</p>
+      <p><strong>You agree to run <code>shipshield probe</code> strictly against domains, applications, and infrastructure that you own or have explicit written authorization to test.</strong> You are solely responsible for complying with applicable laws and hosting provider terms of service.</p>
+    </section>
+
+    <section class="card" id="refunds">
+      <h2>4. 14-Day Fair Refund Policy &amp; Merchant of Record</h2>
+      <p>All payments, global sales tax/VAT collection, and digital file fulfillment are processed by <strong>Polar Software Inc. (Polar.sh)</strong> acting as our Merchant of Record.</p>
+      <p>If ShipShield does not work on your environment or does not meet your expectations, email <a href="mailto:nuhennigsn@gmail.com">nuhennigsn@gmail.com</a> within <strong>14 days of purchase</strong> with your order email or Polar receipt ID for a prompt, no-hassle refund. Please contact us directly before initiating a card dispute or chargeback.</p>
+    </section>
+
+    <section class="card" id="privacy">
+      <h2>5. Privacy Policy (Zero Telemetry)</h2>
+      <ul>
+        <li><strong>Offline CLI:</strong> <code>shipshield scan</code> makes zero network requests, collects zero analytics, and never uploads your source code, SQL migrations, or <code>.env</code> secrets.</li>
+        <li><strong>Website &amp; Browser Playground:</strong> This static website sets zero tracking cookies and zero third-party ad pixels. Code pasted into the live browser preview runs strictly inside your local browser tab and is never transmitted over the network.</li>
+        <li><strong>Checkout Data:</strong> Billing details and receipts are handled directly by Polar.sh and Stripe under their respective privacy policies.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="trademarks">
+      <h2>6. Trademark &amp; Independence Notice</h2>
+      <p>ShipShield is an independent developer tool and is <strong>not affiliated with, endorsed by, or sponsored by</strong> Vercel (Next.js), Supabase, Stripe, LemonSqueezy, Polar, OpenAI, Anthropic, Google (Firebase / Gemini), or GitHub. All third-party product names and trademarks remain the property of their respective owners and are referenced solely to describe technical compatibility.</p>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 ShipShield Security Engineering &bull; 100% Offline CLI &bull; <a href="./">Home</a>
+  </footer>
+</body>
+</html>
