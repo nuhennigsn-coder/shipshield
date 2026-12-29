@@ -203,16 +203,42 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 10px 18px;
+      min-height: 44px;
+      padding: 10px 20px;
       font-family: var(--font-sans);
       font-size: 14px;
       font-weight: 600;
+      line-height: 1.2;
+      white-space: nowrap;
       text-decoration: none;
       border-radius: 3px;
       border: 1px solid transparent;
       cursor: pointer;
-      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
     }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn:focus-visible,
+    .preset-btn:focus-visible,
+    .copy-inline:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 7px 14px;
+      font-size: 13px;
+    }
+
+    .btn-arrow {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      transition: transform 0.14s ease;
+    }
+
+    .btn:hover .btn-arrow { transform: translateX(3px); }
 
     .btn-primary {
       background: var(--accent);
@@ -226,7 +252,7 @@
     }
 
     .btn-outline {
-      background: transparent;
+      background: var(--white);
       color: var(--ink);
       border-color: var(--rule-strong);
     }
@@ -278,15 +304,20 @@
       line-height: 1.6;
       color: var(--ink-body);
       max-width: 56ch;
-      margin-bottom: 32px;
+      margin-bottom: 30px;
     }
 
     .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
       gap: 12px;
-      margin-bottom: 28px;
+      max-width: 540px;
+      margin-bottom: 14px;
+    }
+
+    .hero-actions .btn {
+      min-height: 48px;
+      width: 100%;
     }
 
     .cli-line {
@@ -298,7 +329,7 @@
       background: var(--white);
       border: 1px solid var(--rule-strong);
       border-radius: 3px;
-      padding: 10px 14px;
+      padding: 8px 10px 8px 14px;
       font-family: var(--font-mono);
       font-size: 12.5px;
       color: var(--ink);
@@ -318,14 +349,16 @@
       color: var(--ink);
       font-family: var(--font-mono);
       font-size: 11px;
-      font-weight: 500;
-      padding: 4px 9px;
+      font-weight: 600;
+      min-height: 30px;
+      padding: 4px 11px;
       border-radius: 2px;
       cursor: pointer;
       flex-shrink: 0;
+      transition: border-color 0.12s ease, background-color 0.12s ease;
     }
 
-    .copy-inline:hover { border-color: var(--ink); }
+    .copy-inline:hover { border-color: var(--ink); background: var(--paper); }
 
     .spec-strip {
       display: grid;
@@ -451,36 +484,37 @@
 
     /* Section 01: Interactive Live Browser Workbench */
     .preset-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
       border: 1px solid var(--rule-strong);
       border-bottom: none;
-      background: var(--paper-alt);
+      background: var(--rule);
       border-radius: 3px 3px 0 0;
+      overflow: hidden;
     }
 
     .preset-btn {
-      flex: 1 1 auto;
-      background: transparent;
+      background: var(--paper-alt);
       border: none;
-      border-right: 1px solid var(--rule);
-      padding: 11px 14px;
+      border-top: 2px solid transparent;
+      min-height: 44px;
+      padding: 10px 12px;
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 500;
       color: var(--ink-muted);
       cursor: pointer;
       text-align: left;
-      transition: background-color 0.12s ease, color 0.12s ease;
+      transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
     }
 
-    .preset-btn:last-child { border-right: none; }
     .preset-btn:hover { background: var(--paper); color: var(--ink); }
 
     .preset-btn.active {
       background: var(--code-bg);
       color: var(--code-ink);
+      border-top-color: var(--accent);
       font-weight: 600;
     }
 
@@ -617,16 +651,19 @@
     }
 
     .workbench-foot {
-      padding: 11px 16px;
+      padding: 13px 16px;
       border-top: 1px solid var(--rule);
       background: var(--paper-alt);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
       gap: 12px;
       font-size: 12.5px;
       color: var(--ink-muted);
     }
+
+    .workbench-foot .btn { flex-shrink: 0; }
 
     /* Section 02: Failure Modes Ledger (No Icon Bento Boxes — Clean Editorial Rows) */
     .ledger-list {
@@ -898,7 +935,19 @@
       font-weight: 700;
     }
 
-    .license-sheet .btn { width: 100%; padding: 12px 18px; }
+    .license-sheet .btn {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 18px;
+      justify-content: space-between;
+    }
+
+    .btn-price-tag {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0.92;
+    }
 
     /* Section 06: Direct FAQ */
     .faq-stack {
@@ -991,6 +1040,21 @@
       .editorial-section { padding: 52px 0; }
       .editor-col { border-right: none; border-bottom: 1px solid var(--code-rule); }
     }
+
+    @media (max-width: 720px) {
+      .preset-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 540px) {
+      .hero-actions {
+        grid-template-columns: 1fr;
+      }
+      .workbench-foot .btn {
+        width: 100%;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1010,7 +1074,7 @@
           <li><a href="#pricing" id="navPricingLink">Pricing</a></li>
         </ul>
       </nav>
-      <a href="#pricing" class="btn btn-primary" id="navGetBtn">Download — $29</a>
+      <a href="#pricing" class="btn btn-primary btn-sm" id="navGetBtn">Download &mdash; $29</a>
     </div>
   </header>
 
@@ -1023,7 +1087,7 @@
             ShipShield is a zero-dependency Node.js CLI that runs locally in under 40 milliseconds. It catches open Supabase tables across SQL migrations, unguarded OpenAI or Anthropic billing routes, forged Stripe webhooks, and leaked browser secrets—then hands you the exact patches.
           </p>
           <div class="hero-actions">
-            <a href="#pricing" class="btn btn-primary" id="heroBuyBtn">Get ShipShield — $29</a>
+            <a href="#pricing" class="btn btn-primary" id="heroBuyBtn"><span>Get ShipShield &mdash; $29</span><span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
             <a href="#live-demo" class="btn btn-outline" id="heroDemoBtn">Try browser preview</a>
           </div>
           <div class="cli-line">
@@ -1106,7 +1170,7 @@
               <div class="findings-scroll" id="liveFindingsList"></div>
               <div class="workbench-foot">
                 <span>CLI audits full repos, cross-file SQL &amp; live URLs (46 rules).</span>
-                <a href="#pricing" class="btn btn-primary" style="padding:6px 12px;font-size:12.5px;" id="demoUnlockBtn">Full CLI — $29</a>
+                <a href="#pricing" class="btn btn-primary btn-sm" id="demoUnlockBtn"><span>Get Full CLI</span><span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
               </div>
             </div>
           </div>
@@ -1348,7 +1412,7 @@
                 <li>Git <code>pre-commit</code> blocker and GitHub Actions CI template</li>
               </ul>
             </div>
-            <a href="https://buy.polar.sh/polar_cl_ZGe0L5fnvomdwuuErvGV0FT204j5drwwYVwvf39GDBX" data-tier="solo" class="btn btn-ink checkout-trigger" id="buySoloBtn" rel="noopener noreferrer">Purchase Indie License — $29</a>
+            <a href="https://buy.polar.sh/polar_cl_ZGe0L5fnvomdwuuErvGV0FT204j5drwwYVwvf39GDBX" data-tier="solo" class="btn btn-ink checkout-trigger" id="buySoloBtn" rel="noopener noreferrer"><span>Purchase Indie License</span><span class="btn-price-tag">$29 <span class="btn-arrow" aria-hidden="true">&rarr;</span></span></a>
           </div>
 
           <div class="license-sheet primary-sheet">
@@ -1367,7 +1431,7 @@
                 <li>Royalty-free rights to deploy <code>hardening-kit/</code> modules into client repos</li>
               </ul>
             </div>
-            <a href="https://buy.polar.sh/polar_cl_4WxUz0dyK2qoGhV0uTYs5lLlZReCW2HOXBexg0iA4Wo" data-tier="agency" class="btn btn-primary checkout-trigger" id="buyAgencyBtn" rel="noopener noreferrer">Purchase Agency License — $59</a>
+            <a href="https://buy.polar.sh/polar_cl_4WxUz0dyK2qoGhV0uTYs5lLlZReCW2HOXBexg0iA4Wo" data-tier="agency" class="btn btn-primary checkout-trigger" id="buyAgencyBtn" rel="noopener noreferrer"><span>Purchase Agency License</span><span class="btn-price-tag">$59 <span class="btn-arrow" aria-hidden="true">&rarr;</span></span></a>
           </div>
         </div>
       </div>
