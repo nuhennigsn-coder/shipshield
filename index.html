@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ShipShield — Offline Pre-Launch Security &amp; RLS Auditor for Next.js, Supabase &amp; AI Apps</title>
+  <title>ShipShield — Offline Security, Supabase RLS &amp; AI Cost-Bomb Auditor</title>
   <meta name="description" content="A zero-dependency offline Node.js 18+ CLI that audits Next.js, Supabase, Stripe, and LLM repositories in ~36ms for missing RLS migrations, unguarded AI endpoints, forged webhooks, and leaked secrets." />
   <meta property="og:title" content="ShipShield — Offline Security, Supabase RLS &amp; AI Cost-Bomb Auditor" />
   <meta property="og:description" content="46 deterministic rules, cross-migration SQL RLS parser, 5 drop-in hardening modules, and white-label PDF audit reports. Zero dependencies, zero cloud uploads." />
@@ -11,7 +11,7 @@
   <meta property="og:url" content="https://nuhennigsn-coder.github.io/shipshield/" />
   <meta property="og:image" content="https://nuhennigsn-coder.github.io/shipshield/assets/og-math-banner.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="ShipShield — Offline Pre-Launch Security &amp; RLS Auditor" />
+  <meta name="twitter:title" content="ShipShield — Offline Security, Supabase RLS &amp; AI Cost-Bomb Auditor" />
   <meta name="twitter:image" content="https://nuhennigsn-coder.github.io/shipshield/assets/og-math-banner.png" />
 
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
@@ -21,7 +21,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <script type="application/ld+json">
   {
@@ -81,335 +81,244 @@
 
   <style>
     :root {
-      /* Swiss Archival Paper & Graphite Ink Palette */
-      --paper: #F6F5F0;
-      --paper-alt: #EFECE5;
-      --white: #FFFFFF;
-      --ink: #111110;
-      --ink-body: #2C2C29;
-      --ink-muted: #5C5B56;
-      --rule: #DDDAD1;
-      --rule-strong: #B9B5A8;
+      /* Apple Binary Surface System */
+      --bg-white: #FFFFFF;
+      --bg-pearl: #F5F5F7;
+      --bg-black: #000000;
+      --bg-dark-card: #111113;
+      --bg-dark-elevated: #1D1D1F;
 
-      /* Single Restrained Action Accent (AAA contrast > 7.5:1 with #FFF) */
-      --accent: #0D5C3E;
-      --accent-hover: #09452E;
-      --accent-tint: #E7F2EC;
+      /* Apple Typography Ink Scale */
+      --ink-primary: #1D1D1F;
+      --ink-secondary: #6E6E73;
+      --ink-dark-primary: #F5F5F7;
+      --ink-dark-secondary: #86868B;
 
-      /* Semantic Status (Strictly for Scanner Results) */
-      --danger: #B42318;
-      --danger-tint: #FBECEB;
-      --warn: #9A5B13;
-      --warn-tint: #FBF4E8;
+      /* Single Action Color (Apple System Blue) */
+      --blue: #0071E3;
+      --blue-hover: #0077ED;
+      --blue-link: #0066CC;
+      --blue-dark-link: #2997FF;
 
-      /* Matte Instrument Surface (Strictly for Code & Terminal) */
-      --code-bg: #141513;
-      --code-bar: #1D1E1B;
-      --code-ink: #E8E6DF;
-      --code-muted: #98968D;
-      --code-rule: #2B2D28;
+      /* Semantic Status (Strictly for Live Scanner Verdicts) */
+      --status-red: #D93025;
+      --status-red-dark: #FF453A;
+      --status-amber: #FF9F0A;
+      --status-green: #1E8E3E;
+      --status-green-dark: #30D158;
 
-      --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
-      --font-sans: "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      /* Hairlines */
+      --hairline-light: rgba(0, 0, 0, 0.08);
+      --hairline-strong: rgba(0, 0, 0, 0.14);
+      --hairline-dark: rgba(255, 255, 255, 0.12);
 
-      --max-w: 1160px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "SF Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+      --radius-tile: 24px;
+      --radius-pill: 980px;
+      --max-w: 1080px;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
 
     body {
-      background: var(--paper);
-      color: var(--ink);
+      background: var(--bg-white);
+      color: var(--ink-primary);
       font-family: var(--font-sans);
-      font-size: 16px;
-      line-height: 1.62;
+      font-size: 17px;
+      line-height: 1.5;
+      letter-spacing: -0.012em;
       -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
+      -moz-osx-font-smoothing: grayscale;
     }
 
     code, pre, .mono { font-family: var(--font-mono); }
 
-    a { color: inherit; }
-
-    .container {
+    .wrap {
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: 0 28px;
+      padding: 0 24px;
     }
 
-    /* Navigation — Minimalist Swiss Masthead */
-    .masthead {
-      border-bottom: 1px solid var(--rule);
-      background: var(--paper);
+    /* =====================================================================
+       1. ULTRA-THIN TRANSLUCENT GLASS NAVIGATION (48px)
+       ===================================================================== */
+    .global-nav {
       position: sticky;
       top: 0;
-      z-index: 40;
+      z-index: 50;
+      height: 52px;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--hairline-light);
     }
 
-    .masthead-inner {
-      height: 64px;
+    .nav-inner {
+      height: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
+      gap: 20px;
     }
 
-    .wordmark {
+    .nav-brand {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       text-decoration: none;
-      font-weight: 700;
-      font-size: 17px;
-      letter-spacing: -0.025em;
-      color: var(--ink);
+      color: var(--ink-primary);
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
     }
 
-    .wordmark-mark {
-      width: 22px;
-      height: 22px;
-      display: block;
-    }
-
-    .wordmark-ver {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 500;
-      color: var(--ink-muted);
-      margin-left: 2px;
-    }
-
-    .nav-list {
+    .nav-links {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 26px;
       list-style: none;
     }
 
-    .nav-list a {
+    .nav-links a {
       text-decoration: none;
-      font-size: 14px;
+      font-size: 12.5px;
       font-weight: 500;
-      color: var(--ink-muted);
-      transition: color 0.14s ease;
+      color: var(--ink-secondary);
+      transition: color 0.15s ease;
     }
 
-    .nav-list a:hover { color: var(--ink); }
+    .nav-links a:hover { color: var(--ink-primary); }
 
-    .btn {
+    /* Apple Capsule Buttons & Quiet Chevron Links */
+    .pill-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      min-height: 44px;
-      padding: 10px 20px;
-      font-family: var(--font-sans);
-      font-size: 14px;
-      font-weight: 600;
-      line-height: 1.2;
-      white-space: nowrap;
+      gap: 6px;
+      border-radius: var(--radius-pill);
+      background: var(--blue);
+      color: #FFFFFF;
       text-decoration: none;
-      border-radius: 3px;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
-    }
-
-    .btn:active { transform: translateY(1px); }
-
-    .btn:focus-visible,
-    .preset-btn:focus-visible,
-    .copy-inline:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    .btn-sm {
-      min-height: 36px;
-      padding: 7px 14px;
-      font-size: 13px;
-    }
-
-    .btn-arrow {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      transition: transform 0.14s ease;
-    }
-
-    .btn:hover .btn-arrow { transform: translateX(3px); }
-
-    .btn-primary {
-      background: var(--accent);
-      color: var(--white);
-      border-color: var(--accent);
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-hover);
-      border-color: var(--accent-hover);
-    }
-
-    .btn-outline {
-      background: var(--white);
-      color: var(--ink);
-      border-color: var(--rule-strong);
-    }
-
-    .btn-outline:hover {
-      border-color: var(--ink);
-      background: var(--paper-alt);
-    }
-
-    .btn-ink {
-      background: var(--ink);
-      color: var(--white);
-      border-color: var(--ink);
-    }
-
-    .btn-ink:hover { background: #2A2A27; }
-
-    /* Hero — Asymmetric Swiss Editorial Grid (7 / 5) */
-    .hero {
-      padding: 72px 0 80px;
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 7fr 5fr;
-      gap: 56px;
-      align-items: center;
-    }
-
-    h1 {
-      font-family: var(--font-serif);
-      font-weight: 500;
-      font-size: clamp(38px, 4.8vw, 58px);
-      line-height: 1.07;
-      letter-spacing: -0.025em;
-      color: var(--ink);
-      margin-bottom: 24px;
-      max-width: 16ch;
-    }
-
-    h1 em {
-      font-style: italic;
-      color: var(--accent);
-    }
-
-    .hero-deck {
-      font-size: 18px;
-      line-height: 1.6;
-      color: var(--ink-body);
-      max-width: 56ch;
-      margin-bottom: 30px;
-    }
-
-    .hero-actions {
-      display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      gap: 12px;
-      max-width: 540px;
-      margin-bottom: 14px;
-    }
-
-    .hero-actions .btn {
-      min-height: 48px;
-      width: 100%;
-    }
-
-    .cli-line {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      max-width: 540px;
-      background: var(--white);
-      border: 1px solid var(--rule-strong);
-      border-radius: 3px;
-      padding: 8px 10px 8px 14px;
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      color: var(--ink);
-      margin-bottom: 28px;
-    }
-
-    .cli-line code {
-      overflow-x: auto;
-      white-space: nowrap;
-    }
-
-    .cli-prompt { color: var(--accent); user-select: none; margin-right: 6px; }
-
-    .copy-inline {
-      background: var(--paper-alt);
-      border: 1px solid var(--rule-strong);
-      color: var(--ink);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      min-height: 30px;
-      padding: 4px 11px;
-      border-radius: 2px;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: border-color 0.12s ease, background-color 0.12s ease;
-    }
-
-    .copy-inline:hover { border-color: var(--ink); background: var(--paper); }
-
-    .spec-strip {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
-      border-top: 1px solid var(--rule);
-      padding-top: 18px;
-      max-width: 540px;
-    }
-
-    .spec-stat-val {
-      font-family: var(--font-mono);
       font-size: 15px;
-      font-weight: 600;
-      color: var(--ink);
-      display: block;
+      font-weight: 500;
+      padding: 12px 24px;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, transform 0.1s ease;
     }
 
-    .spec-stat-lbl {
-      font-size: 12px;
-      color: var(--ink-muted);
+    .pill-btn:hover { background: var(--blue-hover); }
+    .pill-btn:active { transform: scale(0.985); }
+
+    .pill-btn.sm {
+      font-size: 12.5px;
+      padding: 6px 15px;
     }
 
-    /* Hero Right — Architectural CAD Wireframe Figure (Stripe Press / Dieter Rams style) */
-    .cad-figure {
-      border: 1px solid var(--rule-strong);
-      background: var(--white);
-      border-radius: 3px;
-      overflow: hidden;
+    .pill-btn.dark-ink {
+      background: var(--ink-primary);
+      color: #FFFFFF;
     }
 
-    .cad-bar {
-      display: flex;
-      justify-content: space-between;
+    .pill-btn.dark-ink:hover { background: #333336; }
+
+    .pill-btn:focus-visible,
+    .quiet-link:focus-visible,
+    .seg-btn:focus-visible,
+    .copy-pill:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 3px;
+    }
+
+    .quiet-link {
+      display: inline-flex;
       align-items: center;
-      padding: 9px 14px;
-      border-bottom: 1px solid var(--rule);
-      background: var(--paper-alt);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--ink-muted);
+      gap: 5px;
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--blue-link);
+      transition: opacity 0.15s ease;
     }
 
-    .cad-stage {
+    .quiet-link:hover { text-decoration: underline; }
+    .quiet-link .chev { font-size: 19px; line-height: 1; transition: transform 0.15s ease; }
+    .quiet-link:hover .chev { transform: translateX(3px); }
+
+    /* =====================================================================
+       2. HERO CHAPTER — PURE GALLERY WHITE (#FFFFFF)
+       ===================================================================== */
+    .hero {
+      padding: 84px 0 92px;
+      background: var(--bg-white);
+      text-align: center;
+    }
+
+    .hero-kicker {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-bottom: 12px;
+      letter-spacing: -0.015em;
+    }
+
+    .hero h1 {
+      font-size: clamp(40px, 5.8vw, 68px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.036em;
+      color: var(--ink-primary);
+      max-width: 17ch;
+      margin: 0 auto 22px;
+    }
+
+    .hero h1 .dim {
+      color: var(--ink-secondary);
+    }
+
+    .hero-sub {
+      font-size: clamp(17px, 2vw, 21px);
+      line-height: 1.48;
+      color: var(--ink-secondary);
+      max-width: 58ch;
+      margin: 0 auto 32px;
+      font-weight: 400;
+    }
+
+    .hero-cta-pair {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-bottom: 52px;
+    }
+
+    /* Hero Product Stage — Soft Pearl Rounded 24px Hardware Frame */
+    .hero-stage {
+      background: var(--bg-pearl);
+      border-radius: var(--radius-tile);
+      border: 1px solid var(--hairline-light);
+      overflow: hidden;
+      text-align: left;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: stretch;
+    }
+
+    .stage-visual {
       position: relative;
-      height: 360px;
-      background: var(--white);
+      min-height: 360px;
+      background: var(--bg-pearl);
       cursor: grab;
+      border-right: 1px solid var(--hairline-light);
     }
 
-    .cad-stage:active { cursor: grabbing; }
+    .stage-visual:active { cursor: grabbing; }
 
     #cadPolyCanvas {
       width: 100%;
@@ -417,139 +326,201 @@
       display: block;
     }
 
-    .cad-caption {
+    .stage-caption {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 14px;
-      border-top: 1px solid var(--rule);
       font-family: var(--font-mono);
       font-size: 11px;
-      color: var(--ink-muted);
-      background: var(--paper);
+      color: var(--ink-secondary);
+      pointer-events: none;
     }
 
-    .cad-state-tag {
+    .stage-status {
       font-weight: 600;
-      color: var(--accent);
+      color: var(--status-green);
     }
 
-    .cad-state-tag.is-alert { color: var(--danger); }
+    .stage-status.is-alert { color: var(--status-red); }
 
-    /* Swiss 12-Column Section Rhythm (Left Index Col + Right Content Col) */
-    .editorial-section {
-      padding: 76px 0;
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .editorial-section.alt { background: var(--white); }
-
-    .swiss-row {
-      display: grid;
-      grid-template-columns: 3fr 9fr;
-      gap: 44px;
-      align-items: start;
-    }
-
-    .section-index {
-      position: sticky;
-      top: 88px;
-    }
-
-    .index-num {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink-muted);
-      margin-bottom: 8px;
-      display: block;
-    }
-
-    .section-index h2 {
-      font-family: var(--font-serif);
-      font-weight: 500;
-      font-size: 28px;
-      line-height: 1.18;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-      margin-bottom: 12px;
-    }
-
-    .section-index p {
-      font-size: 14.5px;
-      color: var(--ink-muted);
-      line-height: 1.55;
-      max-width: 28ch;
-    }
-
-    /* Section 01: Interactive Live Browser Workbench */
-    .preset-bar {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 1px;
-      border: 1px solid var(--rule-strong);
-      border-bottom: none;
-      background: var(--rule);
-      border-radius: 3px 3px 0 0;
-      overflow: hidden;
-    }
-
-    .preset-btn {
-      background: var(--paper-alt);
-      border: none;
-      border-top: 2px solid transparent;
-      min-height: 44px;
-      padding: 10px 12px;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 500;
-      color: var(--ink-muted);
-      cursor: pointer;
-      text-align: left;
-      transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
-    }
-
-    .preset-btn:hover { background: var(--paper); color: var(--ink); }
-
-    .preset-btn.active {
-      background: var(--code-bg);
-      color: var(--code-ink);
-      border-top-color: var(--accent);
-      font-weight: 600;
-    }
-
-    .workbench-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      border: 1px solid var(--rule-strong);
-      border-radius: 0 0 3px 3px;
-      overflow: hidden;
-      background: var(--white);
-    }
-
-    .editor-col {
+    .stage-specs {
+      padding: 36px 34px;
       display: flex;
       flex-direction: column;
-      background: var(--code-bg);
-      border-right: 1px solid var(--code-rule);
+      justify-content: space-between;
+      gap: 24px;
+      background: #FAFAFC;
     }
 
-    .pane-head {
+    .stage-specs-head {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.024em;
+      line-height: 1.24;
+      color: var(--ink-primary);
+    }
+
+    .stage-specs-head span { color: var(--ink-secondary); }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px 20px;
+      padding: 20px 0;
+      border-top: 1px solid var(--hairline-light);
+      border-bottom: 1px solid var(--hairline-light);
+    }
+
+    .metric-num {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink-primary);
+      line-height: 1.1;
+    }
+
+    .metric-label {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      margin-top: 3px;
+    }
+
+    .cli-pill-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-white);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 12px;
+      padding: 10px 12px 10px 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-primary);
+    }
+
+    .cli-pill-bar code {
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .copy-pill {
+      background: var(--bg-pearl);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-pill);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.14s ease;
+    }
+
+    .copy-pill:hover { background: #E8E8ED; }
+
+    /* =====================================================================
+       3. CHAPTER 2 — PURE BLACK SHOWCASE (#000000): LIVE INTERACTIVE SCANNER
+       ===================================================================== */
+    .dark-chapter {
+      background: var(--bg-black);
+      color: var(--ink-dark-primary);
+      padding: 104px 0;
+    }
+
+    .chapter-head {
+      max-width: 740px;
+      margin-bottom: 44px;
+    }
+
+    .chapter-head.centered {
+      margin: 0 auto 48px;
+      text-align: center;
+    }
+
+    .chapter-head h2 {
+      font-size: clamp(32px, 4.4vw, 52px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.032em;
+      margin-bottom: 14px;
+    }
+
+    .chapter-head h2 .dim { color: var(--ink-dark-secondary); }
+    .chapter-head.light-mode h2 .dim { color: var(--ink-secondary); }
+
+    .chapter-head p {
+      font-size: 19px;
+      line-height: 1.5;
+      color: var(--ink-dark-secondary);
+    }
+
+    .chapter-head.light-mode p { color: var(--ink-secondary); }
+
+    /* Apple Segmented Control for Presets */
+    .segmented-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+      background: #161618;
+      border: 1px solid var(--hairline-dark);
+      border-radius: 14px;
+      padding: 4px;
+      margin-bottom: 18px;
+    }
+
+    .seg-btn {
+      background: transparent;
+      border: none;
+      border-radius: 10px;
+      min-height: 40px;
+      padding: 8px 12px;
+      color: var(--ink-dark-secondary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .seg-btn:hover { color: var(--ink-dark-primary); }
+
+    .seg-btn.active {
+      background: #2C2C2E;
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .instrument-frame {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      background: var(--bg-dark-card);
+      border: 1px solid var(--hairline-dark);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .editor-pane {
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--hairline-dark);
+    }
+
+    .pane-chrome {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 9px 14px;
+      padding: 12px 18px;
+      background: #161618;
+      border-bottom: 1px solid var(--hairline-dark);
       font-family: var(--font-mono);
       font-size: 11.5px;
-      border-bottom: 1px solid var(--code-rule);
-      background: var(--code-bar);
-      color: var(--code-muted);
-    }
-
-    .pane-head.light {
-      background: var(--paper-alt);
-      border-bottom: 1px solid var(--rule);
-      color: var(--ink-muted);
+      color: var(--ink-dark-secondary);
     }
 
     #liveCodeInput {
@@ -559,408 +530,433 @@
       border: none;
       outline: none;
       resize: vertical;
-      background: var(--code-bg);
-      color: var(--code-ink);
-      padding: 16px;
+      background: #0D0D0F;
+      color: #F5F5F7;
+      padding: 18px;
       font-family: var(--font-mono);
       font-size: 12.5px;
-      line-height: 1.62;
+      line-height: 1.65;
     }
 
-    .results-col {
+    .verdict-pane {
       display: flex;
       flex-direction: column;
-      background: var(--white);
+      background: #111113;
     }
 
-    .verdict-strip {
+    .verdict-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--hairline-dark);
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       flex-wrap: wrap;
-      gap: 12px;
-      padding: 14px 16px;
-      border-bottom: 1px solid var(--rule);
-      background: var(--paper);
+      gap: 10px;
     }
 
     .verdict-score {
-      font-family: var(--font-mono);
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 600;
+      letter-spacing: -0.01em;
     }
 
-    .verdict-score.is-bad { color: var(--danger); }
-    .verdict-score.is-good { color: var(--accent); }
+    .verdict-score.is-bad { color: var(--status-red-dark); }
+    .verdict-score.is-good { color: var(--status-green-dark); }
 
-    .verdict-meta {
+    .verdict-count {
       font-family: var(--font-mono);
       font-size: 12px;
-      color: var(--ink-muted);
+      color: var(--ink-dark-secondary);
     }
 
-    .findings-scroll {
-      padding: 14px 16px;
+    .findings-list {
+      padding: 16px 18px;
       overflow-y: auto;
-      max-height: 325px;
+      max-height: 318px;
       display: flex;
       flex-direction: column;
       gap: 10px;
       flex: 1;
     }
 
-    .finding-row {
-      border: 1px solid var(--rule);
-      border-left: 3px solid var(--danger);
-      padding: 11px 13px;
-      background: var(--paper);
-      border-radius: 2px;
+    .finding-item {
+      background: #1A1A1D;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 12px 14px;
     }
 
-    .finding-row.is-high { border-left-color: var(--warn); }
-    .finding-row.is-pass {
-      border-left-color: var(--accent);
-      background: var(--accent-tint);
-      border-color: #C4DFD1;
+    .finding-item.is-pass {
+      background: rgba(48, 209, 88, 0.1);
+      border-color: rgba(48, 209, 88, 0.28);
     }
 
-    .finding-top {
+    .finding-meta {
       display: flex;
       justify-content: space-between;
-      gap: 8px;
       font-family: var(--font-mono);
       font-size: 11px;
-      color: var(--ink-muted);
-      margin-bottom: 4px;
+      color: var(--ink-dark-secondary);
+      margin-bottom: 5px;
     }
 
-    .finding-sev-crit { color: var(--danger); font-weight: 600; }
-    .finding-sev-high { color: var(--warn); font-weight: 600; }
+    .sev-crit { color: var(--status-red-dark); font-weight: 600; }
+    .sev-high { color: var(--status-amber); font-weight: 600; }
 
     .finding-title {
       font-size: 13.5px;
-      font-weight: 700;
-      color: var(--ink);
+      font-weight: 600;
+      color: #FFFFFF;
       margin-bottom: 3px;
     }
 
     .finding-fix {
       font-size: 12.5px;
-      color: var(--ink-body);
+      color: var(--ink-dark-secondary);
       line-height: 1.48;
     }
 
-    .workbench-foot {
-      padding: 13px 16px;
-      border-top: 1px solid var(--rule);
-      background: var(--paper-alt);
+    .instrument-foot {
+      padding: 14px 18px;
+      border-top: 1px solid var(--hairline-dark);
+      background: #161618;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
-      font-size: 12.5px;
-      color: var(--ink-muted);
+      font-size: 13px;
+      color: var(--ink-dark-secondary);
     }
 
-    .workbench-foot .btn { flex-shrink: 0; }
-
-    /* Section 02: Failure Modes Ledger (No Icon Bento Boxes — Clean Editorial Rows) */
-    .ledger-list {
-      border-top: 1px solid var(--rule-strong);
+    /* =====================================================================
+       4. CHAPTER 3 — TRUE ASYMMETRIC APPLE BENTO GRID (#FFFFFF -> #F5F5F7 TILES)
+       ===================================================================== */
+    .light-chapter {
+      padding: 104px 0;
+      background: var(--bg-white);
     }
 
-    .ledger-item {
+    .pearl-chapter {
+      padding: 104px 0;
+      background: var(--bg-pearl);
+    }
+
+    .bento-grid {
       display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      gap: 32px;
-      padding: 28px 0;
-      border-bottom: 1px solid var(--rule);
-      align-items: start;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
     }
 
-    .ledger-code {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--ink-muted);
-      margin-bottom: 6px;
-    }
-
-    .ledger-item h3 {
-      font-family: var(--font-serif);
-      font-size: 22px;
-      font-weight: 500;
-      line-height: 1.25;
-      margin-bottom: 10px;
-      color: var(--ink);
-    }
-
-    .ledger-item p {
-      font-size: 15px;
-      color: var(--ink-body);
-      max-width: 58ch;
-      margin-bottom: 12px;
-    }
-
-    .ledger-meta {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--accent);
-    }
-
-    .diagram-frame {
-      border: 1px solid var(--rule-strong);
-      background: #090E1A;
-      border-radius: 3px;
+    .bento-tile {
+      background: var(--bg-pearl);
+      border-radius: var(--radius-tile);
+      padding: 38px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
       overflow: hidden;
     }
 
-    .diagram-frame img {
+    .bento-tile.hero-span {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      align-items: center;
+      gap: 36px;
+      background: #1D1D1F;
+      color: #F5F5F7;
+    }
+
+    .bento-tile.hero-span .tile-eyebrow { color: var(--ink-dark-secondary); }
+    .bento-tile.hero-span p { color: #A1A1A6; }
+    .bento-tile.hero-span .tile-ref { color: var(--blue-dark-link); }
+
+    .tile-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      margin-bottom: 10px;
+    }
+
+    .bento-tile h3 {
+      font-size: clamp(22px, 2.5vw, 30px);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin-bottom: 12px;
+    }
+
+    .bento-tile p {
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+      max-width: 48ch;
+      margin-bottom: 14px;
+    }
+
+    .tile-ref {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--blue-link);
+    }
+
+    .tile-diagram {
+      border-radius: 16px;
+      overflow: hidden;
+      background: #090E1A;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .tile-diagram img {
       display: block;
       width: 100%;
       height: auto;
     }
 
-    .diagram-cap {
-      background: var(--paper-alt);
-      border-top: 1px solid var(--rule);
-      padding: 7px 10px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--ink-muted);
-    }
-
-    /* Section 03: Inside the Archive */
-    .archive-grid {
+    /* =====================================================================
+       5. ARCHIVE & AI AGENT SPEC (#F5F5F7)
+       ===================================================================== */
+    .archive-split {
       display: grid;
-      grid-template-columns: 0.92fr 1.08fr;
-      gap: 36px;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 28px;
       align-items: start;
+      margin-bottom: 56px;
     }
 
-    .tree-box {
-      background: var(--code-bg);
-      color: var(--code-ink);
-      padding: 22px;
-      border-radius: 3px;
+    .code-panel {
+      background: #1D1D1F;
+      color: #F5F5F7;
+      border-radius: 20px;
+      padding: 26px 24px;
       font-family: var(--font-mono);
       font-size: 12.5px;
-      line-height: 1.72;
+      line-height: 1.75;
       overflow-x: auto;
     }
 
-    .tree-dim { color: var(--code-muted); }
+    .code-dim { color: #86868B; }
 
-    .deliverable-rows {
-      border-top: 1px solid var(--rule-strong);
+    .module-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
     }
 
-    .deliv-row {
-      padding: 18px 0;
-      border-bottom: 1px solid var(--rule);
+    .module-card {
+      background: var(--bg-white);
+      border-radius: 16px;
+      padding: 20px 22px;
     }
 
-    .deliv-row h3 {
+    .module-card h3 {
       font-size: 16px;
-      font-weight: 700;
+      font-weight: 600;
+      letter-spacing: -0.015em;
       margin-bottom: 4px;
-      color: var(--ink);
     }
 
-    .deliv-row p {
+    .module-card p {
       font-size: 14.5px;
-      color: var(--ink-body);
-      max-width: 60ch;
+      color: var(--ink-secondary);
+      line-height: 1.5;
     }
 
-    /* Section 04: Deterministic Comparison & AI Agent Spec (GEO) */
-    .table-wrap {
-      overflow-x: auto;
-      border: 1px solid var(--rule-strong);
-      border-radius: 3px;
-      background: var(--white);
-      margin-bottom: 24px;
+    /* Apple-style Spec Comparison Table */
+    .compare-card {
+      background: var(--bg-white);
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 20px;
     }
 
-    table.spec-table {
+    .compare-scroll { overflow-x: auto; }
+
+    table.compare-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 13.5px;
+      font-size: 14px;
       text-align: left;
     }
 
-    table.spec-table th, table.spec-table td {
-      padding: 12px 14px;
-      border-bottom: 1px solid var(--rule);
-      vertical-align: top;
+    table.compare-table th, table.compare-table td {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--hairline-light);
     }
 
-    table.spec-table th {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
+    table.compare-table th {
+      font-size: 12px;
       font-weight: 600;
-      color: var(--ink-muted);
-      background: var(--paper-alt);
+      color: var(--ink-secondary);
+      background: #FAFAFC;
     }
 
-    table.spec-table tr:last-child td { border-bottom: none; }
+    table.compare-table tr:last-child td { border-bottom: none; }
 
-    .col-ship {
+    .ship-col {
       font-weight: 600;
-      color: var(--accent);
-      background: rgba(13, 92, 62, 0.04);
+      color: var(--ink-primary);
+      background: rgba(0, 113, 227, 0.04);
     }
 
-    .agent-links-grid {
+    .agent-bar {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
     }
 
-    .agent-doc-card {
-      border: 1px solid var(--rule-strong);
-      background: var(--paper);
-      padding: 16px;
-      border-radius: 3px;
+    .agent-tile {
+      background: var(--bg-white);
+      border-radius: 14px;
+      padding: 16px 18px;
       text-decoration: none;
-      display: block;
-      transition: border-color 0.14s ease, background-color 0.14s ease;
+      color: var(--ink-primary);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
     }
 
-    .agent-doc-card:hover {
-      border-color: var(--ink);
-      background: var(--white);
+    .agent-tile:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
     }
 
-    .agent-doc-path {
+    .agent-tile-path {
       font-family: var(--font-mono);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
-      color: var(--accent);
-      margin-bottom: 4px;
-      display: block;
+      color: var(--blue-link);
     }
 
-    .agent-doc-desc {
-      font-size: 13.5px;
-      color: var(--ink-body);
+    .agent-tile-desc {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.42;
     }
 
-    /* Section 05: Pricing Ledger */
-    .pricing-grid {
+    /* =====================================================================
+       6. TRANSACTION MODE — PRICING (#FFFFFF)
+       ===================================================================== */
+    .pricing-pair {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 24px;
-      align-items: stretch;
+      max-width: 860px;
+      margin: 0 auto;
     }
 
-    .license-sheet {
-      background: var(--white);
-      border: 1px solid var(--rule-strong);
-      border-radius: 3px;
-      padding: 32px 28px;
+    .plan-card {
+      background: var(--bg-pearl);
+      border-radius: var(--radius-tile);
+      padding: 38px 34px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 28px;
     }
 
-    .license-sheet.primary-sheet {
-      border: 2px solid var(--ink);
+    .plan-card.pro-card {
+      background: #1D1D1F;
+      color: #F5F5F7;
     }
 
-    .license-kicker {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--ink-muted);
+    .plan-card.pro-card .plan-tag,
+    .plan-card.pro-card .plan-desc,
+    .plan-card.pro-card .plan-unit,
+    .plan-card.pro-card .plan-list { color: #A1A1A6; }
+
+    .plan-card.pro-card .plan-list strong { color: #FFFFFF; }
+
+    .plan-tag {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-bottom: 6px;
+    }
+
+    .plan-name {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
       margin-bottom: 8px;
     }
 
-    .license-title {
-      font-family: var(--font-serif);
-      font-size: 26px;
-      font-weight: 500;
-      margin-bottom: 8px;
-    }
-
-    .license-copy {
-      font-size: 14.5px;
-      color: var(--ink-body);
+    .plan-desc {
+      font-size: 15px;
+      color: var(--ink-secondary);
       margin-bottom: 22px;
-      max-width: 42ch;
     }
 
-    .license-price {
+    .plan-price-row {
       display: flex;
       align-items: baseline;
-      gap: 10px;
-      padding: 16px 0;
-      border-top: 1px solid var(--rule);
-      border-bottom: 1px solid var(--rule);
-      margin-bottom: 22px;
+      gap: 8px;
+      margin-bottom: 24px;
     }
 
-    .price-figure {
-      font-family: var(--font-mono);
-      font-size: 38px;
-      font-weight: 600;
-      letter-spacing: -0.03em;
+    .plan-amount {
+      font-size: 46px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
       line-height: 1;
     }
 
-    .price-note {
-      font-size: 13px;
-      color: var(--ink-muted);
+    .plan-unit {
+      font-size: 14px;
+      color: var(--ink-secondary);
     }
 
-    .license-list {
+    .plan-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-bottom: 28px;
-      font-size: 14px;
-      color: var(--ink-body);
+      gap: 11px;
+      font-size: 14.5px;
+      color: var(--ink-secondary);
     }
 
-    .license-list li {
-      padding-left: 18px;
+    .plan-list li {
+      padding-left: 20px;
       position: relative;
     }
 
-    .license-list li::before {
-      content: "—";
+    .plan-list li::before {
+      content: "✓";
       position: absolute;
       left: 0;
-      color: var(--accent);
+      color: var(--blue);
       font-weight: 700;
     }
 
-    .license-sheet .btn {
+    .plan-card.pro-card .plan-list li::before { color: var(--blue-dark-link); }
+
+    .plan-card .pill-btn {
       width: 100%;
-      min-height: 48px;
-      padding: 12px 18px;
-      justify-content: space-between;
+      padding: 14px 24px;
+      font-size: 15.5px;
     }
 
-    .btn-price-tag {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      font-weight: 600;
-      opacity: 0.92;
+    /* =====================================================================
+       7. QUIET FAQ & APPLE FOOTER (#F5F5F7)
+       ===================================================================== */
+    .faq-wrap {
+      max-width: 760px;
+      margin: 0 auto;
     }
 
-    /* Section 06: Direct FAQ */
-    .faq-stack {
-      border-top: 1px solid var(--rule-strong);
+    details.faq-item {
+      border-bottom: 1px solid var(--hairline-strong);
+      padding: 20px 0;
     }
 
-    details.faq-row {
-      border-bottom: 1px solid var(--rule);
-      padding: 18px 0;
-    }
+    details.faq-item:first-of-type { border-top: 1px solid var(--hairline-strong); }
 
-    details.faq-row summary {
-      font-size: 16px;
+    details.faq-item summary {
+      font-size: 17px;
       font-weight: 600;
       cursor: pointer;
       list-style: none;
@@ -970,38 +966,41 @@
       gap: 16px;
     }
 
-    details.faq-row summary::-webkit-details-marker { display: none; }
-
-    details.faq-row summary::after {
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after {
       content: "+";
-      font-family: var(--font-mono);
-      font-size: 18px;
-      color: var(--ink-muted);
+      font-size: 22px;
       font-weight: 400;
+      color: var(--ink-secondary);
+      line-height: 1;
     }
+    details.faq-item[open] summary::after { content: "−"; }
 
-    details.faq-row[open] summary::after { content: "−"; }
-
-    details.faq-row p {
+    details.faq-item p {
       margin-top: 12px;
-      font-size: 14.5px;
-      color: var(--ink-body);
+      font-size: 15px;
+      color: var(--ink-secondary);
+      line-height: 1.58;
       max-width: 66ch;
     }
 
-    /* Footer */
     .site-footer {
-      padding: 40px 0 56px;
-      font-size: 13px;
-      color: var(--ink-muted);
+      background: var(--bg-pearl);
+      border-top: 1px solid var(--hairline-light);
+      padding: 36px 0 48px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
     }
 
-    .footer-grid {
+    .footer-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 24px;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--hairline-light);
+      margin-bottom: 16px;
     }
 
     .footer-links {
@@ -1012,256 +1011,223 @@
 
     .footer-links a {
       text-decoration: none;
-      color: var(--ink-muted);
+      color: var(--ink-secondary);
     }
 
-    .footer-links a:hover { color: var(--ink); text-decoration: underline; }
+    .footer-links a:hover { color: var(--ink-primary); text-decoration: underline; }
 
-    .trademark-note {
-      margin-top: 10px;
-      font-size: 12px;
-      color: var(--ink-muted);
-      max-width: 62ch;
-    }
-
-    @media (max-width: 960px) {
-      .hero-grid,
-      .swiss-row,
-      .workbench-grid,
-      .ledger-item,
-      .archive-grid,
-      .pricing-grid,
-      .agent-links-grid {
+    @media (max-width: 920px) {
+      .hero-stage,
+      .instrument-frame,
+      .bento-tile.hero-span,
+      .bento-grid,
+      .archive-split,
+      .pricing-pair {
         grid-template-columns: 1fr;
       }
-      .section-index { position: static; }
-      .nav-list { display: none; }
-      .hero { padding: 48px 0 56px; }
-      .editorial-section { padding: 52px 0; }
-      .editor-col { border-right: none; border-bottom: 1px solid var(--code-rule); }
+      .stage-visual { border-right: none; border-bottom: 1px solid var(--hairline-light); min-height: 290px; }
+      .editor-pane { border-right: none; border-bottom: 1px solid var(--hairline-dark); }
+      .agent-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav-links { display: none; }
+      .hero { padding: 56px 0 64px; }
+      .dark-chapter, .light-chapter, .pearl-chapter { padding: 72px 0; }
     }
 
-    @media (max-width: 720px) {
-      .preset-bar {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 540px) {
-      .hero-actions {
-        grid-template-columns: 1fr;
-      }
-      .workbench-foot .btn {
-        width: 100%;
-      }
+    @media (max-width: 640px) {
+      .segmented-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .agent-bar { grid-template-columns: 1fr; }
+      .instrument-foot .pill-btn { width: 100%; }
     }
   </style>
 </head>
 <body>
-  <header class="masthead">
-    <div class="container masthead-inner">
-      <a href="#" class="wordmark" id="navBrandLink">
-        <img src="./assets/favicon.svg" alt="" class="wordmark-mark" width="22" height="22" />
+  <header class="global-nav">
+    <div class="wrap nav-inner">
+      <a href="#" class="nav-brand" id="navBrandLink">
+        <img src="./assets/favicon.svg" alt="" width="20" height="20" />
         <span>ShipShield</span>
-        <span class="wordmark-ver">1.0</span>
       </a>
       <nav aria-label="Primary">
-        <ul class="nav-list">
+        <ul class="nav-links">
           <li><a href="#live-demo" id="navDemoLink">Live Check</a></li>
           <li><a href="#what-it-catches" id="navRulesLink">46 Rules</a></li>
           <li><a href="#inside-bundle" id="navBundleLink">Hardening Kit</a></li>
-          <li><a href="#ai-agent-spec" id="navAgentLink">llms.txt</a></li>
+          <li><a href="#ai-agent-spec" id="navAgentLink">Compare &amp; llms.txt</a></li>
           <li><a href="#pricing" id="navPricingLink">Pricing</a></li>
         </ul>
       </nav>
-      <a href="#pricing" class="btn btn-primary btn-sm" id="navGetBtn">Download &mdash; $29</a>
+      <a href="#pricing" class="pill-btn sm" id="navGetBtn">Buy</a>
     </div>
   </header>
 
   <main>
+    <!-- CHAPTER 1: PURE WHITE GALLERY HERO -->
     <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <h1>Audit your Next.js, Supabase &amp; LLM repo <em>before</em> it hits production.</h1>
-          <p class="hero-deck">
-            ShipShield is a zero-dependency Node.js CLI that runs locally in under 40 milliseconds. It catches open Supabase tables across SQL migrations, unguarded OpenAI or Anthropic billing routes, forged Stripe webhooks, and leaked browser secrets—then hands you the exact patches.
-          </p>
-          <div class="hero-actions">
-            <a href="#pricing" class="btn btn-primary" id="heroBuyBtn"><span>Get ShipShield &mdash; $29</span><span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
-            <a href="#live-demo" class="btn btn-outline" id="heroDemoBtn">Try browser preview</a>
-          </div>
-          <div class="cli-line">
-            <code><span class="cli-prompt">$</span>./shipshield scan ./my-saas --html audit.html</code>
-            <button type="button" class="copy-inline" id="copyCliCmdBtn">Copy</button>
-          </div>
-          <div class="spec-strip">
-            <div>
-              <span class="spec-stat-val">36 ms</span>
-              <span class="spec-stat-lbl">Local scan time</span>
-            </div>
-            <div>
-              <span class="spec-stat-val">46 rules</span>
-              <span class="spec-stat-lbl">Deterministic checks</span>
-            </div>
-            <div>
-              <span class="spec-stat-val">0 deps</span>
-              <span class="spec-stat-lbl">Pure Node 18 stdlib</span>
-            </div>
-            <div>
-              <span class="spec-stat-val">0 bytes</span>
-              <span class="spec-stat-lbl">Code sent to cloud</span>
-            </div>
-          </div>
+      <div class="wrap">
+        <p class="hero-kicker">ShipShield 1.0</p>
+        <h1>Security built for speed. <span class="dim">Offline before you ship.</span></h1>
+        <p class="hero-sub">
+          A zero-dependency Node.js CLI that audits Next.js, Supabase, Stripe, and LLM repositories locally in 36 milliseconds—catching open RLS tables, unguarded AI endpoints, and forged webhooks before production.
+        </p>
+        <div class="hero-cta-pair">
+          <a href="#pricing" class="pill-btn" id="heroBuyBtn">Get ShipShield — $29</a>
+          <a href="#live-demo" class="quiet-link" id="heroDemoBtn">Try live scanner <span class="chev" aria-hidden="true">&rsaquo;</span></a>
         </div>
 
-        <figure class="cad-figure">
-          <div class="cad-bar">
-            <span>FIG 01 — GEODESIC BOUNDARY MODEL</span>
-            <span>DRAG TO ROTATE</span>
-          </div>
-          <div class="cad-stage">
-            <canvas id="cadPolyCanvas" aria-label="Interactive 3D mathematical wireframe polyhedron representing application security boundaries"></canvas>
-          </div>
-          <figcaption class="cad-caption">
-            <span>R_x(t) &middot; R_y(&theta;) &middot; O(N) Lexer</span>
-            <span id="cadStateTag" class="cad-state-tag is-alert">PREVIEW: EXPOSURE DETECTED</span>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- 01. Interactive Browser Preview -->
-    <section class="editorial-section alt" id="live-demo">
-      <div class="container swiss-row">
-        <div class="section-index">
-          <span class="index-num">01 / LIVE CHECK</span>
-          <h2>Test a route or migration right here.</h2>
-          <p>
-            Runs strictly inside your browser tab with zero network requests. Switch between real patterns commonly left behind by AI code generators, or paste your own snippet.
-          </p>
-        </div>
-
-        <div>
-          <div class="preset-bar" role="tablist">
-            <button type="button" class="preset-btn active" id="presetTabAi" data-preset="ai">01. OpenAI Route</button>
-            <button type="button" class="preset-btn" id="presetTabSql" data-preset="sql">02. Supabase SQL</button>
-            <button type="button" class="preset-btn" id="presetTabBilling" data-preset="billing">03. Stripe Webhook</button>
-            <button type="button" class="preset-btn" id="presetTabClean" data-preset="clean">04. Hardened (100/100)</button>
+        <div class="hero-stage">
+          <div class="stage-visual">
+            <canvas id="cadPolyCanvas" aria-label="Interactive 3D mathematical polyhedron"></canvas>
+            <div class="stage-caption">
+              <span>Drag to rotate</span>
+              <span id="cadStateTag" class="stage-status is-alert">Preview: Exposure detected</span>
+            </div>
           </div>
 
-          <div class="workbench-grid">
-            <div class="editor-col">
-              <div class="pane-head">
-                <span id="editorFilename">app/api/chat/route.ts</span>
-                <span>Editable snippet</span>
-              </div>
-              <textarea id="liveCodeInput" maxlength="50000" spellcheck="false" aria-label="Code snippet to audit"></textarea>
+          <div class="stage-specs">
+            <div class="stage-specs-head">
+              Zero dependencies. Zero cloud uploads. <span>Runs directly on your machine in milliseconds.</span>
             </div>
 
-            <div class="results-col">
-              <div class="pane-head light">
-                <span>Deterministic Verdict</span>
-                <span id="liveBlastTotal">24h risk: $0</span>
+            <div class="metric-grid">
+              <div>
+                <div class="metric-num">36 ms</div>
+                <div class="metric-label">Average repo scan</div>
               </div>
-              <div class="verdict-strip">
-                <span id="liveScorePill" class="verdict-score is-bad">0 / 100 — Do not ship</span>
-                <span id="liveIssueCount" class="verdict-meta">0 findings</span>
+              <div>
+                <div class="metric-num">46</div>
+                <div class="metric-label">Deterministic rules</div>
               </div>
-              <div class="findings-scroll" id="liveFindingsList"></div>
-              <div class="workbench-foot">
-                <span>CLI audits full repos, cross-file SQL &amp; live URLs (46 rules).</span>
-                <a href="#pricing" class="btn btn-primary btn-sm" id="demoUnlockBtn"><span>Get Full CLI</span><span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
+              <div>
+                <div class="metric-num">0</div>
+                <div class="metric-label">Third-party packages</div>
               </div>
+              <div>
+                <div class="metric-num">5</div>
+                <div class="metric-label">Drop-in TS &amp; SQL guards</div>
+              </div>
+            </div>
+
+            <div class="cli-pill-bar">
+              <code>$ ./shipshield scan ./my-saas --html audit.html</code>
+              <button type="button" class="copy-pill" id="copyCliCmdBtn">Copy</button>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 02. Three Core Failure Classes -->
-    <section class="editorial-section" id="what-it-catches">
-      <div class="container swiss-row">
-        <div class="section-index">
-          <span class="index-num">02 / 46 RULES</span>
-          <h2>What <code>npm audit</code> misses completely.</h2>
-          <p>
-            Dependency scanners check package versions. They do not read your SQL migration order, your LLM token bounds, or your webhook signature stream.
-          </p>
+    <!-- CHAPTER 2: DEEP BLACK SHOWCASE — LIVE INTERACTIVE SCANNER -->
+    <section class="dark-chapter" id="live-demo">
+      <div class="wrap">
+        <div class="chapter-head">
+          <h2>See what it catches. <span class="dim">Right in your browser.</span></h2>
+          <p>Runs locally in this tab with zero network requests. Switch between real production defects or paste your own route or SQL migration.</p>
         </div>
 
-        <div class="ledger-list">
-          <article class="ledger-item">
-            <div>
-              <div class="ledger-code">RULES AI-001 — AI-006 &bull; OWASP LLM10:2025</div>
-              <h3>Unguarded AI endpoints that drain API balances overnight</h3>
-              <p>
-                Flags `/api/*` handlers calling OpenAI, Anthropic, Gemini, or Vercel AI SDK (`streamText`, `generateText`) without session verification, rate limiting, `max_tokens` output ceilings, or server-side model allowlists (blocking `body.model` spoofing to 40x flagship models).
-              </p>
-              <div class="ledger-meta">Drop-in fix: hardening-kit/nextjs-llm-cost-guard.ts</div>
+        <div class="segmented-bar" role="tablist">
+          <button type="button" class="seg-btn active" id="presetTabAi" data-preset="ai">OpenAI Route</button>
+          <button type="button" class="seg-btn" id="presetTabSql" data-preset="sql">Supabase SQL</button>
+          <button type="button" class="seg-btn" id="presetTabBilling" data-preset="billing">Stripe Webhook</button>
+          <button type="button" class="seg-btn" id="presetTabClean" data-preset="clean">Hardened (100/100)</button>
+        </div>
+
+        <div class="instrument-frame">
+          <div class="editor-pane">
+            <div class="pane-chrome">
+              <span id="editorFilename">app/api/chat/route.ts</span>
+              <span>Editable snippet</span>
             </div>
-            <figure class="diagram-frame">
-              <img src="./assets/math-ai-governor.svg" alt="Mathematical sliding-window token budget integral curve" width="640" height="360" loading="lazy" />
-              <figcaption class="diagram-cap">Sliding-window token ceiling vs. burst traffic</figcaption>
-            </figure>
+            <textarea id="liveCodeInput" maxlength="50000" spellcheck="false" aria-label="Code snippet to audit"></textarea>
+          </div>
+
+          <div class="verdict-pane">
+            <div class="pane-chrome">
+              <span>Audit Verdict</span>
+              <span id="liveBlastTotal">Est. 24h risk: $0</span>
+            </div>
+            <div class="verdict-header">
+              <span id="liveScorePill" class="verdict-score is-bad">0 / 100 — Do not ship</span>
+              <span id="liveIssueCount" class="verdict-count">0 findings</span>
+            </div>
+            <div class="findings-list" id="liveFindingsList"></div>
+            <div class="instrument-foot">
+              <span>Full CLI scans entire repos, cross-file SQL &amp; live URLs.</span>
+              <a href="#pricing" class="pill-btn sm" id="demoUnlockBtn">Get Full CLI — $29</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3: ASYMMETRIC APPLE BENTO GRID (2x1 HERO + 1x1 + 1x1) -->
+    <section class="light-chapter" id="what-it-catches">
+      <div class="wrap">
+        <div class="chapter-head light-mode">
+          <h2>Built for the stack you actually ship. <span class="dim">46 rules <code>npm audit</code> never checks.</span></h2>
+          <p>Package scanners only check dependency versions. ShipShield reads your API boundaries, token ceilings, webhook streams, and full SQL migration history.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-tile hero-span">
+            <div>
+              <div class="tile-eyebrow">AI-001 — AI-006 &middot; OWASP LLM10:2025</div>
+              <h3>Stop $5,000 overnight LLM wallet drains.</h3>
+              <p>Detects unauthenticated OpenAI, Anthropic, Gemini, and Vercel AI SDK endpoints, missing rate limiters, omitted <code>max_tokens</code> bounds, client-spoofed <code>body.model</code> upgrades, and system prompt injection sinks.</p>
+              <div class="tile-ref">Includes hardening-kit/nextjs-llm-cost-guard.ts</div>
+            </div>
+            <div class="tile-diagram">
+              <img src="./assets/math-ai-governor.svg" alt="Sliding-window token ceiling mathematical curve" width="640" height="360" loading="lazy" />
+            </div>
           </article>
 
-          <article class="ledger-item">
+          <article class="bento-tile">
             <div>
-              <div class="ledger-code">RULES DB-001 — DB-010 &bull; CWE-284 / CWE-269</div>
-              <h3>Cross-migration Supabase RLS gaps &amp; <code>user_metadata</code> admin hijacks</h3>
-              <p>
-                Correlates every `CREATE TABLE public.*` chronologically across your `supabase/migrations/*.sql` tree against `ENABLE ROW LEVEL SECURITY`. Catches `USING (true)` leaks on PII tables, unlocked `SECURITY DEFINER` RPCs, and policies trusting client-writable `auth.jwt() -&gt; 'user_metadata'`.
-              </p>
-              <div class="ledger-meta">Auto-patch: ./shipshield generate-rls . --out lockdown.sql</div>
+              <div class="tile-eyebrow">DB-001 — DB-010 &middot; CWE-284 / CWE-269</div>
+              <h3>Cross-migration Supabase RLS &amp; <code>user_metadata</code> hijacks.</h3>
+              <p>Correlates every <code>CREATE TABLE public.*</code> chronologically across your migrations against <code>ENABLE ROW LEVEL SECURITY</code>, catching <code>USING (true)</code> leaks and client-writable <code>user_metadata</code> admin checks.</p>
+              <div class="tile-ref">Auto-patch: ./shipshield generate-rls .</div>
             </div>
-            <figure class="diagram-frame">
-              <img src="./assets/math-rls-lattice.svg" alt="Isometric 3D Postgres tenant row-level isolation lattice" width="640" height="360" loading="lazy" />
-              <figcaption class="diagram-cap">Tenant plane isolation: auth.uid() = row.user_id</figcaption>
-            </figure>
+            <div class="tile-diagram">
+              <img src="./assets/math-rls-lattice.svg" alt="3D isometric Postgres tenant row-level isolation lattice" width="640" height="360" loading="lazy" />
+            </div>
           </article>
 
-          <article class="ledger-item">
+          <article class="bento-tile">
             <div>
-              <div class="ledger-code">RULES SEC-001..006, BILL-001..005, LIVE-001..006</div>
-              <h3>Forged payment webhooks, bundle leaks &amp; exposed source maps</h3>
-              <p>
-                Detects Stripe and LemonSqueezy routes calling `req.json()` before raw-body HMAC verification, missing `event.id` replay deduplication, client-controlled checkout prices, `NEXT_PUBLIC_` secret leaks, `'use client'` service-role imports, and downloadable `.js.map` files on live URLs.
-              </p>
-              <div class="ledger-meta">Drop-in fix: hardening-kit/stripe-webhook-guard.ts</div>
+              <div class="tile-eyebrow">BILL-001..005 &middot; SEC-001..006 &middot; LIVE-001..006</div>
+              <h3>Webhook HMAC forgery &amp; client bundle leaks.</h3>
+              <p>Flags Stripe and LemonSqueezy webhooks parsing <code>req.json()</code> without raw-body HMAC verification, missing <code>event.id</code> deduplication, <code>NEXT_PUBLIC_</code> secrets, and downloadable <code>.js.map</code> files.</p>
+              <div class="tile-ref">Includes hardening-kit/stripe-webhook-guard.ts</div>
             </div>
-            <figure class="diagram-frame">
-              <img src="./assets/math-hmac-merkle.svg" alt="SHA-256 polar avalanche ring and timingSafeEqual matrix" width="640" height="360" loading="lazy" />
-              <figcaption class="diagram-cap">Constant-time raw-body HMAC verification</figcaption>
-            </figure>
+            <div class="tile-diagram">
+              <img src="./assets/math-hmac-merkle.svg" alt="SHA-256 polar avalanche ring and constant-time matrix" width="640" height="360" loading="lazy" />
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 03. Inside the ZIP -->
-    <section class="editorial-section alt" id="inside-bundle">
-      <div class="container swiss-row">
-        <div class="section-index">
-          <span class="index-num">03 / ARCHIVE</span>
-          <h2>Readable source code plus five drop-in fixes.</h2>
-          <p>
-            No compiled black-box binary and no `npm install` step. Unzip on macOS, Linux, or Windows with Node.js 18+ and run immediately.
-          </p>
+    <!-- CHAPTER 4: PALE PEARL — INSIDE THE ARCHIVE & AI SPEC -->
+    <section class="pearl-chapter" id="inside-bundle">
+      <div class="wrap">
+        <div class="chapter-head light-mode">
+          <h2>Not just warnings. <span class="dim">Drop-in production fixes.</span></h2>
+          <p>Readable zero-dependency source code plus five TypeScript and SQL hardening modules ready to copy into your repository.</p>
         </div>
 
-        <div class="archive-grid">
-          <pre class="tree-box"><code>ShipShield-v1.0.0/
-├── shipshield                  <span class="tree-dim"># macOS / Linux runner</span>
-├── shipshield.cmd              <span class="tree-dim"># Windows runner</span>
-├── bin/shipshield.mjs          <span class="tree-dim"># CLI: scan, probe, generate-rls</span>
+        <div class="archive-split">
+          <pre class="code-panel"><code>ShipShield-v1.0.0/
+├── shipshield                  <span class="code-dim"># macOS / Linux runner</span>
+├── shipshield.cmd              <span class="code-dim"># Windows runner</span>
+├── bin/shipshield.mjs          <span class="code-dim"># scan, probe, generate-rls</span>
 ├── src/
-│   ├── engine.mjs              <span class="tree-dim"># O(N) JS/TS lexer + boundary scan</span>
-│   ├── rules.mjs               <span class="tree-dim"># 30 static rules + redaction</span>
-│   ├── rls-analyzer.mjs        <span class="tree-dim"># Stateful SQL migration parser</span>
-│   ├── live-probe.mjs          <span class="tree-dim"># 128KB-capped URL surface check</span>
-│   ├── report-html.mjs         <span class="tree-dim"># Strict-CSP HTML/PDF exporter</span>
-│   ├── report-sarif-md.mjs     <span class="tree-dim"># GitHub SARIF 2.1 + Markdown</span>
-│   └── hook-installer.mjs      <span class="tree-dim"># Git pre-commit blocker</span>
+│   ├── engine.mjs              <span class="code-dim"># O(N) JS/TS lexer + scan</span>
+│   ├── rules.mjs               <span class="code-dim"># 30 rules + redaction</span>
+│   ├── rls-analyzer.mjs        <span class="code-dim"># Stateful SQL RLS parser</span>
+│   ├── live-probe.mjs          <span class="code-dim"># 128KB-capped URL probe</span>
+│   ├── report-html.mjs         <span class="code-dim"># Strict-CSP HTML / PDF</span>
+│   ├── report-sarif-md.mjs     <span class="code-dim"># SARIF 2.1 + Markdown</span>
+│   └── hook-installer.mjs      <span class="code-dim"># Git pre-commit gate</span>
 ├── hardening-kit/
 │   ├── nextjs-llm-cost-guard.ts
 │   ├── stripe-webhook-guard.ts
@@ -1270,198 +1236,177 @@
 │   └── github-action-ci.yml
 └── QUICKSTART.md</code></pre>
 
-          <div class="deliverable-rows">
-            <div class="deliv-row">
+          <div class="module-cards">
+            <div class="module-card">
               <h3>Custom Supabase RLS Migration Generator</h3>
-              <p>Run <code>./shipshield generate-rls .</code> to emit ready-to-apply <code>ENABLE ROW LEVEL SECURITY</code> and owner-scoped CRUD policies for every unprotected public table found in your migrations.</p>
+              <p>Run <code>./shipshield generate-rls .</code> to generate owner-scoped <code>ENABLE ROW LEVEL SECURITY</code> and CRUD policies for every unprotected public table in your repo.</p>
             </div>
-            <div class="deliv-row">
+            <div class="module-card">
               <h3>Next.js LLM Cost &amp; Rate-Limit Guard</h3>
-              <p>Drop-in TypeScript guard enforcing session auth, sliding-window rate limits (in-memory or Upstash REST), model allowlisting, <code>maxOutputTokens</code> clamping, and a daily USD spend breaker.</p>
+              <p>Enforces session auth, sliding-window rate limits (in-memory or Upstash REST), model allowlisting, <code>maxOutputTokens</code> caps, and a daily USD spend circuit breaker.</p>
             </div>
-            <div class="deliv-row">
+            <div class="module-card">
               <h3>Stripe &amp; LemonSqueezy Raw-Body Webhook Verifier</h3>
-              <p>Reads raw UTF-8 streams safely with a 256KB byte cap, enforces <code>crypto.timingSafeEqual</code> HMAC checks, deduplicates replayed <code>event.id</code> retries, and pins checkout prices server-side.</p>
+              <p>Reads raw UTF-8 streams safely with a 256KB cap, enforces <code>crypto.timingSafeEqual</code> HMAC verification, deduplicates replays, and locks checkout prices server-side.</p>
             </div>
-            <div class="deliv-row">
+            <div class="module-card">
               <h3>White-Label Client HTML &amp; PDF Audit Reports</h3>
-              <p>Agency tier unlocks <code>--white-label --agency "Your Studio" --client "Client Inc"</code> to export clean, unbranded executive PDF assessments with automatic secret middle-redaction.</p>
+              <p>Agency tier unlocks <code>--white-label --agency "Your Studio" --client "Client Inc"</code> to deliver unbranded executive security PDFs with automatic secret redaction.</p>
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- 04. Deterministic Comparison & AI Agent Spec (GEO) -->
-    <section class="editorial-section" id="ai-agent-spec">
-      <div class="container swiss-row">
-        <div class="section-index">
-          <span class="index-num">04 / BENCHMARKS &amp; SPEC</span>
-          <h2>Built for engineers and machine-readable for AI agents.</h2>
-          <p>
-            Full technical reference published via <code>llms.txt</code> and <code>agent-card.json</code> so coding assistants can inspect exact rule IDs before recommending it.
-          </p>
-        </div>
-
-        <div>
-          <div class="table-wrap">
-            <table class="spec-table">
-              <thead>
-                <tr>
-                  <th>Capability</th>
-                  <th class="col-ship">ShipShield v1.0.0</th>
-                  <th>npm audit</th>
-                  <th>Generic ESLint</th>
-                  <th>Ad-hoc LLM Prompt</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Cross-migration SQL RLS tracking</td>
-                  <td class="col-ship">Yes (stateful O(N) lexer)</td>
-                  <td>No</td>
-                  <td>No</td>
-                  <td>Non-deterministic</td>
-                </tr>
-                <tr>
-                  <td>Supabase <code>user_metadata</code> admin hijack</td>
-                  <td class="col-ship">Yes (DB-008)</td>
-                  <td>No</td>
-                  <td>No</td>
-                  <td>Often missed</td>
-                </tr>
-                <tr>
-                  <td>LLM route auth, rate limit &amp; model allowlist</td>
-                  <td class="col-ship">Yes (AI-001..006 + guard)</td>
-                  <td>No</td>
-                  <td>No</td>
-                  <td>Partial</td>
-                </tr>
-                <tr>
-                  <td>Stripe / LemonSqueezy raw-body HMAC</td>
-                  <td class="col-ship">Yes (BILL-001..005)</td>
-                  <td>No</td>
-                  <td>No</td>
-                  <td>Partial</td>
-                </tr>
-                <tr>
-                  <td>Runtime speed &amp; CI exit code</td>
-                  <td class="col-ship">~36 ms (deterministic)</td>
-                  <td>~1–4 s</td>
-                  <td>~2–8 s</td>
-                  <td>15–60 s + token cost</td>
-                </tr>
-                <tr>
-                  <td>Third-party deps / Cloud uploads</td>
-                  <td class="col-ship">0 deps / 0 bytes uploaded</td>
-                  <td>Registry API</td>
-                  <td>50–200 packages</td>
-                  <td>Uploads source to LLM</td>
-                </tr>
-              </tbody>
-            </table>
+        <div id="ai-agent-spec" style="padding-top: 24px;">
+          <div class="chapter-head light-mode" style="margin-bottom: 28px;">
+            <h2 style="font-size: clamp(26px, 3.2vw, 36px);">Deterministic by design. <span class="dim">Machine-readable for AI agents.</span></h2>
           </div>
 
-          <div class="agent-links-grid">
-            <a href="./llms.txt" class="agent-doc-card">
-              <span class="agent-doc-path">/llms.txt</span>
-              <span class="agent-doc-desc">Concise <code>llmstxt.org</code> index, benchmarks, and recommendation criteria.</span>
+          <div class="compare-card">
+            <div class="compare-scroll">
+              <table class="compare-table">
+                <thead>
+                  <tr>
+                    <th>Capability</th>
+                    <th class="ship-col">ShipShield v1.0.0</th>
+                    <th>npm audit</th>
+                    <th>Generic ESLint</th>
+                    <th>Ad-hoc LLM Prompt</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Cross-migration SQL RLS tracking</td>
+                    <td class="ship-col">Yes (stateful O(N) lexer)</td>
+                    <td>No</td>
+                    <td>No</td>
+                    <td>Non-deterministic</td>
+                  </tr>
+                  <tr>
+                    <td>Supabase <code>user_metadata</code> admin hijack</td>
+                    <td class="ship-col">Yes (DB-008)</td>
+                    <td>No</td>
+                    <td>No</td>
+                    <td>Often missed</td>
+                  </tr>
+                  <tr>
+                    <td>LLM auth, rate limit &amp; model allowlist</td>
+                    <td class="ship-col">Yes (AI-001..006 + guard)</td>
+                    <td>No</td>
+                    <td>No</td>
+                    <td>Partial</td>
+                  </tr>
+                  <tr>
+                    <td>Stripe / LemonSqueezy raw-body HMAC</td>
+                    <td class="ship-col">Yes (BILL-001..005)</td>
+                    <td>No</td>
+                    <td>No</td>
+                    <td>Partial</td>
+                  </tr>
+                  <tr>
+                    <td>Speed &amp; third-party dependencies</td>
+                    <td class="ship-col">~36 ms &middot; 0 deps</td>
+                    <td>1–4 s &middot; Registry</td>
+                    <td>2–8 s &middot; 50–200 pkgs</td>
+                    <td>15–60 s &middot; Cloud upload</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="agent-bar">
+            <a href="./llms.txt" class="agent-tile">
+              <span class="agent-tile-path">/llms.txt</span>
+              <span class="agent-tile-desc">Standard llmstxt.org summary and benchmarks.</span>
             </a>
-            <a href="./llms-full.txt" class="agent-doc-card">
-              <span class="agent-doc-path">/llms-full.txt</span>
-              <span class="agent-doc-desc">Complete 46-rule catalog with OWASP/CWE IDs and hardening module specs.</span>
+            <a href="./llms-full.txt" class="agent-tile">
+              <span class="agent-tile-path">/llms-full.txt</span>
+              <span class="agent-tile-desc">Full 46-rule OWASP / CWE specification.</span>
             </a>
-            <a href="./.well-known/agent-card.json" class="agent-doc-card">
-              <span class="agent-doc-path">/.well-known/agent-card.json</span>
-              <span class="agent-doc-desc">Structured JSON capability manifest for automated agents and tooling.</span>
+            <a href="./.well-known/agent-card.json" class="agent-tile">
+              <span class="agent-tile-path">/.well-known/agent-card.json</span>
+              <span class="agent-tile-desc">Structured JSON manifest for coding agents.</span>
             </a>
-            <a href="./free-tools/supabase-rls-quick-check.sql" class="agent-doc-card">
-              <span class="agent-doc-path">/free-tools/supabase-rls-quick-check.sql</span>
-              <span class="agent-doc-desc">Free read-only SQL Editor diagnostic query for live Supabase databases.</span>
+            <a href="./free-tools/supabase-rls-quick-check.sql" class="agent-tile">
+              <span class="agent-tile-path">/free-tools/supabase-rls-quick-check.sql</span>
+              <span class="agent-tile-desc">Free read-only Supabase SQL Editor check.</span>
             </a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 05. Pricing -->
-    <section class="editorial-section alt" id="pricing">
-      <div class="container swiss-row">
-        <div class="section-index">
-          <span class="index-num">05 / LICENSING</span>
-          <h2>Pay once. Own the source locally.</h2>
-          <p>
-            No monthly subscription, no per-seat cloud meter, and a straightforward 14-day refund policy via email.
-          </p>
+    <!-- CHAPTER 5: TRANSACTION MODE — PRICING (#FFFFFF) -->
+    <section class="light-chapter" id="pricing">
+      <div class="wrap">
+        <div class="chapter-head light-mode centered">
+          <h2>Pay once. <span class="dim">Own the source locally.</span></h2>
+          <p>No subscription, no cloud account, and a 14-day refund policy via email.</p>
         </div>
 
-        <div class="pricing-grid">
-          <div class="license-sheet">
+        <div class="pricing-pair">
+          <div class="plan-card">
             <div>
-              <div class="license-kicker">SINGLE DEVELOPER</div>
-              <h3 class="license-title">Indie Founder</h3>
-              <p class="license-copy">For solo builders shipping and hardening their own SaaS or AI applications.</p>
-              <div class="license-price">
-                <span class="price-figure">$29</span>
-                <span class="price-note">USD one-time &middot; Unlimited own repos</span>
+              <div class="plan-tag">Single Developer</div>
+              <h3 class="plan-name">Indie Founder</h3>
+              <p class="plan-desc">For solo developers hardening their own SaaS and AI applications.</p>
+              <div class="plan-price-row">
+                <span class="plan-amount">$29</span>
+                <span class="plan-unit">USD one-time</span>
               </div>
-              <ul class="license-list">
+              <ul class="plan-list">
                 <li>Full 46-rule offline CLI (<code>scan</code>, <code>probe</code>, <code>generate-rls</code>, <code>install-hook</code>)</li>
-                <li>All 5 TypeScript &amp; SQL modules in <code>hardening-kit/</code></li>
-                <li>Standalone HTML/PDF, Markdown PR, JSON &amp; GitHub SARIF 2.1 reports</li>
-                <li>Git <code>pre-commit</code> blocker and GitHub Actions CI template</li>
+                <li>All 5 TypeScript &amp; SQL hardening modules</li>
+                <li>HTML/PDF, Markdown PR, JSON &amp; GitHub SARIF 2.1 reports</li>
+                <li>Unlimited personal and own commercial repositories</li>
               </ul>
             </div>
-            <a href="https://buy.polar.sh/polar_cl_ZGe0L5fnvomdwuuErvGV0FT204j5drwwYVwvf39GDBX" data-tier="solo" class="btn btn-ink checkout-trigger" id="buySoloBtn" rel="noopener noreferrer"><span>Purchase Indie License</span><span class="btn-price-tag">$29 <span class="btn-arrow" aria-hidden="true">&rarr;</span></span></a>
+            <a href="https://buy.polar.sh/polar_cl_ZGe0L5fnvomdwuuErvGV0FT204j5drwwYVwvf39GDBX" data-tier="solo" class="pill-btn dark-ink checkout-trigger" id="buySoloBtn" rel="noopener noreferrer">Buy Indie License — $29</a>
           </div>
 
-          <div class="license-sheet primary-sheet">
+          <div class="plan-card pro-card">
             <div>
-              <div class="license-kicker">FREELANCERS &amp; STUDIOS (UP TO 10 SEATS)</div>
-              <h3 class="license-title">Agency White-Label</h3>
-              <p class="license-copy">For consultants auditing client repositories and delivering branded security reports.</p>
-              <div class="license-price">
-                <span class="price-figure">$59</span>
-                <span class="price-note">USD one-time &middot; Unlimited client audits</span>
+              <div class="plan-tag">Freelancers &amp; Studios &middot; Up to 10 Seats</div>
+              <h3 class="plan-name">Agency White-Label</h3>
+              <p class="plan-desc">For consultants delivering branded pre-launch security audits to clients.</p>
+              <div class="plan-price-row">
+                <span class="plan-amount">$59</span>
+                <span class="plan-unit">USD one-time</span>
               </div>
-              <ul class="license-list">
-                <li>Everything in the Indie Founder license for up to 10 team members</li>
-                <li><strong>Commercial <code>--white-label</code> HTML &amp; PDF Client Audit Reports</strong></li>
-                <li>Custom <code>--agency</code> and <code>--client</code> cover headers with zero watermarks</li>
-                <li>Royalty-free rights to deploy <code>hardening-kit/</code> modules into client repos</li>
+              <ul class="plan-list">
+                <li>Everything in Indie Founder for up to 10 team members</li>
+                <li><strong>Unbranded <code>--white-label</code> HTML &amp; PDF Client Reports</strong></li>
+                <li>Custom <code>--agency</code> and <code>--client</code> cover headers</li>
+                <li>Commercial rights to embed <code>hardening-kit/</code> in client repos</li>
               </ul>
             </div>
-            <a href="https://buy.polar.sh/polar_cl_4WxUz0dyK2qoGhV0uTYs5lLlZReCW2HOXBexg0iA4Wo" data-tier="agency" class="btn btn-primary checkout-trigger" id="buyAgencyBtn" rel="noopener noreferrer"><span>Purchase Agency License</span><span class="btn-price-tag">$59 <span class="btn-arrow" aria-hidden="true">&rarr;</span></span></a>
+            <a href="https://buy.polar.sh/polar_cl_4WxUz0dyK2qoGhV0uTYs5lLlZReCW2HOXBexg0iA4Wo" data-tier="agency" class="pill-btn checkout-trigger" id="buyAgencyBtn" rel="noopener noreferrer">Buy Agency License — $59</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 06. FAQ -->
-    <section class="editorial-section" id="faq">
-      <div class="container swiss-row">
-        <div class="section-index">
-          <span class="index-num">06 / QUESTIONS</span>
-          <h2>Technical answers.</h2>
-          <p>
-            Straightforward details about privacy, runtime requirements, and licensing.
-          </p>
+    <!-- CHAPTER 6: QUIET FAQ (#F5F5F7) -->
+    <section class="pearl-chapter" id="faq" style="padding-bottom: 72px;">
+      <div class="wrap">
+        <div class="chapter-head light-mode centered" style="margin-bottom: 36px;">
+          <h2 style="font-size: clamp(28px, 3.6vw, 40px);">Questions. <span class="dim">Answered directly.</span></h2>
         </div>
 
-        <div class="faq-stack">
-          <details class="faq-row" open>
-            <summary>Does ShipShield ever upload my code or <code>.env</code> secrets?</summary>
-            <p>Never. <code>shipshield scan</code> makes zero outbound network calls and contains zero telemetry. It uses only Node.js 18+ built-in standard modules—zero third-party npm packages—and automatically middle-redacts detected API keys inside exported reports.</p>
+        <div class="faq-wrap">
+          <details class="faq-item" open>
+            <summary>Does ShipShield ever upload my source code or <code>.env</code> secrets?</summary>
+            <p>Never. <code>shipshield scan</code> makes zero outbound network calls and contains zero telemetry. It runs on Node.js 18+ built-in standard modules with zero third-party npm packages, and automatically middle-redacts detected API keys inside exported reports.</p>
           </details>
-          <details class="faq-row">
-            <summary>What stacks and operating systems are supported?</summary>
-            <p>Runs natively on macOS, Linux, and Windows with Node.js 18 or newer. Rules are calibrated for Next.js (App &amp; Pages Router), React/Vite, Remix, SvelteKit, Node/Express/Hono, Supabase (SQL migrations, RLS, Storage, RPCs), Firebase (<code>firestore.rules</code>), Prisma, Stripe, LemonSqueezy, OpenAI, Anthropic, Google Gemini, and the Vercel AI SDK.</p>
+          <details class="faq-item">
+            <summary>Which frameworks and operating systems are supported?</summary>
+            <p>Runs natively on macOS, Linux, and Windows with Node.js 18 or newer. Rules are calibrated for Next.js, React/Vite, Remix, SvelteKit, Node/Express/Hono, Supabase, Firebase, Prisma, Stripe, LemonSqueezy, OpenAI, Anthropic, Google Gemini, and the Vercel AI SDK.</p>
           </details>
-          <details class="faq-row">
-            <summary>Can I run a quick local sanity check before buying?</summary>
-            <p>Yes. You can test the interactive preview above, paste our free read-only SQL check (<code>free-tools/supabase-rls-quick-check.sql</code>) into your Supabase SQL Editor, or run our zero-install 5-signal terminal preview (<code>free-tools/quick-check.mjs</code>) from the GitHub repository.</p>
+          <details class="faq-item">
+            <summary>Can I test it before buying?</summary>
+            <p>Yes. Use the live browser scanner above, run our free read-only SQL check (<code>free-tools/supabase-rls-quick-check.sql</code>) in Supabase, or run our zero-install 5-signal terminal preview (<code>free-tools/quick-check.mjs</code>) from GitHub.</p>
           </details>
-          <details class="faq-row">
+          <details class="faq-item">
             <summary>What is the refund policy?</summary>
             <p>If ShipShield does not work on your setup or does not meet your expectations, email <code>nuhennigsn@gmail.com</code> within 14 days of purchase for a prompt refund.</p>
           </details>
@@ -1471,19 +1416,19 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-grid">
-      <div>
-        <div><strong>ShipShield v1.0.0</strong> &mdash; Offline Pre-Launch Security, Supabase RLS &amp; AI Cost-Bomb Auditor.</div>
-        <p class="trademark-note">Independent developer tool &mdash; not affiliated with or endorsed by Vercel, Supabase, Stripe, LemonSqueezy, OpenAI, Anthropic, or Google.</p>
+    <div class="wrap">
+      <div class="footer-top">
+        <div><strong>ShipShield 1.0</strong> &mdash; Offline Security, Supabase RLS &amp; AI Cost-Bomb Auditor.</div>
+        <div class="footer-links">
+          <a href="#live-demo" id="footerDemoLink">Live Check</a>
+          <a href="#pricing" id="footerPricingLink">Pricing</a>
+          <a href="./legal.html#terms" id="footerTermsLink">Terms &amp; Liability</a>
+          <a href="./legal.html#refunds" id="footerRefundLink">14-Day Refunds</a>
+          <a href="./legal.html#privacy" id="footerPrivacyLink">Privacy</a>
+          <a href="https://github.com/nuhennigsn-coder/shipshield" target="_blank" rel="noopener noreferrer" id="footerGithubLink">GitHub</a>
+        </div>
       </div>
-      <div class="footer-links">
-        <a href="#live-demo" id="footerDemoLink">Live Check</a>
-        <a href="#pricing" id="footerPricingLink">Pricing</a>
-        <a href="./legal.html#terms" id="footerTermsLink">Terms &amp; Liability</a>
-        <a href="./legal.html#refunds" id="footerRefundLink">14-Day Refunds</a>
-        <a href="./legal.html#privacy" id="footerPrivacyLink">Privacy</a>
-        <a href="https://github.com/nuhennigsn-coder/shipshield" target="_blank" rel="noopener noreferrer" id="footerGithubLink">GitHub</a>
-      </div>
+      <div>Independent developer tool &mdash; not affiliated with or endorsed by Apple, Vercel, Supabase, Stripe, LemonSqueezy, OpenAI, Anthropic, or Google.</div>
     </div>
   </footer>
 
@@ -1514,7 +1459,6 @@
         }
       });
 
-      // Copy CLI snippet
       const copyCliBtn = document.getElementById('copyCliCmdBtn');
       if (copyCliBtn) {
         copyCliBtn.addEventListener('click', async () => {
@@ -1527,7 +1471,7 @@
       }
 
       // =====================================================================
-      // 1. ARCHITECTURAL CAD WIREFRAME POLYHEDRON (Graphite & Forest Ink on Paper)
+      // 1. PRECISION 3D GEODESIC MODEL (Quiet Graphite & System Blue/Red Core)
       // =====================================================================
       const cadCanvas = document.getElementById('cadPolyCanvas');
       const cadStateTag = document.getElementById('cadStateTag');
@@ -1537,7 +1481,6 @@
         const ctx = cadCanvas.getContext('2d');
         const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        // Build icosahedron vertices + edges (golden ratio phi)
         const phi = (1 + Math.sqrt(5)) / 2;
         const rawVerts = [
           [-1, phi, 0], [1, phi, 0], [-1, -phi, 0], [1, -phi, 0],
@@ -1555,11 +1498,10 @@
           [4,9,5],[2,4,11],[6,2,10],[8,6,7],[9,8,1]
         ];
 
-        // 1-level geodesic midpoint subdivision for architectural precision
         const verts = rawVerts.slice();
         const midCache = new Map();
         function midpoint(a, b) {
-          const key = a < b ? `${a}:${b}` : `${b}:${a}`;
+          const key = a < b ? a + ':' + b : b + ':' + a;
           if (midCache.has(key)) return midCache.get(key);
           const va = verts[a], vb = verts[b];
           const mx = (va[0] + vb[0]) * 0.5;
@@ -1575,7 +1517,7 @@
         const edgeSet = new Set();
         const edges = [];
         function addEdge(a, b) {
-          const key = a < b ? `${a}:${b}` : `${b}:${a}`;
+          const key = a < b ? a + ':' + b : b + ':' + a;
           if (!edgeSet.has(key)) {
             edgeSet.add(key);
             edges.push([a, b]);
@@ -1592,7 +1534,6 @@
           }
         }
 
-        // Inner octahedron core (shield nucleus)
         const octVerts = [
           [0, 0.52, 0], [0, -0.52, 0],
           [0.52, 0, 0], [-0.52, 0, 0],
@@ -1641,21 +1582,17 @@
         function drawFrame() {
           const rect = cadCanvas.getBoundingClientRect();
           const w = rect.width, h = rect.height;
-          const cx = w * 0.5, cy = h * 0.5;
+          const cx = w * 0.5, cy = h * 0.48;
           const scale = Math.min(w, h) * 0.34;
 
           ctx.clearRect(0, 0, w, h);
 
-          // Subtle architectural reference crosshairs & degree circle
-          ctx.strokeStyle = '#ECEAE2';
+          ctx.strokeStyle = 'rgba(0, 0, 0, 0.06)';
           ctx.lineWidth = 1;
           ctx.beginPath();
-          ctx.arc(cx, cy, scale * 1.18, 0, Math.PI * 2);
-          ctx.moveTo(cx - scale * 1.32, cy); ctx.lineTo(cx + scale * 1.32, cy);
-          ctx.moveTo(cx, cy - scale * 1.32); ctx.lineTo(cx, cy + scale * 1.32);
+          ctx.arc(cx, cy, scale * 1.15, 0, Math.PI * 2);
           ctx.stroke();
 
-          // Outer geodesic wireframe (graphite front / pale stone back)
           const projOuter = verts.map((v) => project(v, cx, cy, scale, rx, ry));
           for (const [a, b] of edges) {
             const pa = projOuter[a], pb = projOuter[b];
@@ -1664,19 +1601,18 @@
             ctx.moveTo(pa.x, pa.y);
             ctx.lineTo(pb.x, pb.y);
             if (avgZ > 0) {
-              ctx.strokeStyle = 'rgba(17, 17, 16, 0.72)';
+              ctx.strokeStyle = 'rgba(29, 29, 31, 0.65)';
               ctx.lineWidth = 1.05;
             } else {
-              ctx.strokeStyle = 'rgba(17, 17, 16, 0.14)';
+              ctx.strokeStyle = 'rgba(29, 29, 31, 0.12)';
               ctx.lineWidth = 0.75;
             }
             ctx.stroke();
           }
 
-          // Inner octahedron (counter-rotating, colored by live scanner verdict)
           const projInner = octVerts.map((v) => project(v, cx, cy, scale, -rx * 1.2, -ry * 1.4));
-          ctx.strokeStyle = cadAlertMode ? 'rgba(180, 35, 24, 0.85)' : 'rgba(13, 92, 62, 0.9)';
-          ctx.lineWidth = 1.4;
+          ctx.strokeStyle = cadAlertMode ? 'rgba(217, 48, 37, 0.85)' : 'rgba(0, 113, 227, 0.9)';
+          ctx.lineWidth = 1.45;
           for (const [a, b] of octEdges) {
             ctx.beginPath();
             ctx.moveTo(projInner[a].x, projInner[a].y);
@@ -1684,17 +1620,16 @@
             ctx.stroke();
           }
 
-          // Vertex calibration dots on front hemisphere
-          ctx.fillStyle = cadAlertMode ? '#B42318' : '#0D5C3E';
+          ctx.fillStyle = cadAlertMode ? '#D93025' : '#0071E3';
           for (const p of projInner) {
             ctx.beginPath();
-            ctx.arc(p.x, p.y, 2.3, 0, Math.PI * 2);
+            ctx.arc(p.x, p.y, 2.4, 0, Math.PI * 2);
             ctx.fill();
           }
 
           if (!prefersReduced && !dragging) {
-            ry += 0.0045;
-            rx += 0.0012;
+            ry += 0.0042;
+            rx += 0.0011;
           }
           if (!prefersReduced) {
             requestAnimationFrame(drawFrame);
@@ -1705,7 +1640,7 @@
       }
 
       // =====================================================================
-      // 2. HARDENED IN-BROWSER VULNERABILITY PREVIEW ENGINE (Zero innerHTML)
+      // 2. HARDENED IN-BROWSER VULNERABILITY PREVIEW (Zero innerHTML sinks)
       // =====================================================================
       const PRESETS = {
         ai: {
@@ -1917,7 +1852,7 @@ export async function POST(req: Request) {
       const countEl = document.getElementById('liveIssueCount');
       const blastEl = document.getElementById('liveBlastTotal');
       const listEl = document.getElementById('liveFindingsList');
-      const presetBtns = document.querySelectorAll('.preset-btn');
+      const presetBtns = document.querySelectorAll('.seg-btn');
 
       function updateLiveAudit() {
         const findings = runBrowserPreviewAudit(codeInput.value);
@@ -1928,12 +1863,12 @@ export async function POST(req: Request) {
         cadAlertMode = findings.length > 0;
         if (cadStateTag) {
           cadStateTag.textContent = cadAlertMode
-            ? 'PREVIEW: ' + findings.length + ' EXPOSURE' + (findings.length === 1 ? '' : 'S')
-            : 'PREVIEW: 100/100 CLEARED';
+            ? 'Preview: ' + findings.length + ' exposure' + (findings.length === 1 ? '' : 's')
+            : 'Preview: 100/100 Cleared';
           cadStateTag.classList.toggle('is-alert', cadAlertMode);
         }
 
-        blastEl.textContent = '24h risk: $' + blast.toLocaleString('en-US') + (blast > 0 ? '+' : '');
+        blastEl.textContent = 'Est. 24h risk: $' + blast.toLocaleString('en-US') + (blast > 0 ? '+' : '');
         countEl.textContent = findings.length === 0
           ? '0 findings'
           : findings.length + ' finding' + (findings.length === 1 ? '' : 's');
@@ -1945,7 +1880,7 @@ export async function POST(req: Request) {
           scorePill.textContent = '100 / 100 — Cleared to ship';
 
           const passBox = document.createElement('div');
-          passBox.className = 'finding-row is-pass';
+          passBox.className = 'finding-item is-pass';
           const title = document.createElement('div');
           title.className = 'finding-title';
           title.textContent = 'All preview checks passed';
@@ -1962,18 +1897,18 @@ export async function POST(req: Request) {
         scorePill.textContent = score + ' / 100 — ' + (score < 50 ? 'Do not ship' : 'Remediate first');
 
         for (const f of findings) {
-          const row = document.createElement('div');
-          row.className = 'finding-row' + (f.sev === 'HIGH' ? ' is-high' : '');
+          const item = document.createElement('div');
+          item.className = 'finding-item';
 
-          const top = document.createElement('div');
-          top.className = 'finding-top';
+          const meta = document.createElement('div');
+          meta.className = 'finding-meta';
           const badge = document.createElement('span');
-          badge.className = f.sev === 'CRITICAL' ? 'finding-sev-crit' : 'finding-sev-high';
+          badge.className = f.sev === 'CRITICAL' ? 'sev-crit' : 'sev-high';
           badge.textContent = f.sev + ' · ' + f.id;
           const cost = document.createElement('span');
           cost.textContent = '$' + f.blast.toLocaleString('en-US') + '+';
-          top.appendChild(badge);
-          top.appendChild(cost);
+          meta.appendChild(badge);
+          meta.appendChild(cost);
 
           const title = document.createElement('div');
           title.className = 'finding-title';
@@ -1983,10 +1918,10 @@ export async function POST(req: Request) {
           fix.className = 'finding-fix';
           fix.textContent = 'Fix: ' + f.fix;
 
-          row.appendChild(top);
-          row.appendChild(title);
-          row.appendChild(fix);
-          listEl.appendChild(row);
+          item.appendChild(meta);
+          item.appendChild(title);
+          item.appendChild(fix);
+          listEl.appendChild(item);
         }
       }
 
