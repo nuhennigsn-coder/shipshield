@@ -143,17 +143,17 @@
     }
 
     /* =====================================================================
-       1. ULTRA-THIN TRANSLUCENT GLASS NAVIGATION (48px)
+       1. RAZOR-THIN APPLE LOCAL PRODUCT NAVIGATION (52px)
        ===================================================================== */
     .global-nav {
       position: sticky;
       top: 0;
       z-index: 50;
       height: 52px;
-      background: rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.78);
       backdrop-filter: saturate(180%) blur(20px);
       -webkit-backdrop-filter: saturate(180%) blur(20px);
-      border-bottom: 1px solid var(--hairline-light);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
     }
 
     .nav-inner {
@@ -161,7 +161,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 24px;
     }
 
     .nav-brand {
@@ -170,27 +170,63 @@
       gap: 8px;
       text-decoration: none;
       color: var(--ink-primary);
-      font-size: 16px;
+      font-size: 19px;
       font-weight: 600;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
+    }
+
+    .nav-mark {
+      width: 17px;
+      height: 17px;
+      display: block;
+      color: var(--ink-primary);
+      flex-shrink: 0;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 26px;
+      gap: 22px;
       list-style: none;
     }
 
     .nav-links a {
       text-decoration: none;
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--ink-secondary);
-      transition: color 0.15s ease;
+      font-size: 12px;
+      font-weight: 400;
+      color: rgba(29, 29, 31, 0.76);
+      letter-spacing: -0.005em;
+      transition: color 0.14s ease;
     }
 
-    .nav-links a:hover { color: var(--ink-primary); }
+    .nav-links a:hover { color: var(--blue-link); }
+
+    .nav-buy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 26px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      background: var(--blue);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: -0.005em;
+      white-space: nowrap;
+      transition: background-color 0.14s ease;
+    }
+
+    .nav-buy-btn:hover { background: var(--blue-hover); }
+    .nav-buy-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 
     /* Apple Capsule Buttons & Quiet Chevron Links */
     .pill-btn {
@@ -204,7 +240,7 @@
       text-decoration: none;
       font-size: 15px;
       font-weight: 500;
-      padding: 12px 24px;
+      padding: 11px 22px;
       border: none;
       cursor: pointer;
       white-space: nowrap;
@@ -216,7 +252,7 @@
 
     .pill-btn.sm {
       font-size: 12.5px;
-      padding: 6px 15px;
+      padding: 7px 14px;
     }
 
     .pill-btn.dark-ink {
@@ -1044,19 +1080,24 @@
   <header class="global-nav">
     <div class="wrap nav-inner">
       <a href="#" class="nav-brand" id="navBrandLink">
-        <img src="./assets/favicon.svg" alt="" width="20" height="20" />
+        <svg class="nav-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2.5L4.5 5.8v5.9c0 4.9 3.2 9.1 7.5 10.3 4.3-1.2 7.5-5.4 7.5-10.3V5.8L12 2.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M12 2.5v19.5M4.5 9.5L12 13l7.5-3.5" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.45"/>
+        </svg>
         <span>ShipShield</span>
       </a>
-      <nav aria-label="Primary">
-        <ul class="nav-links">
-          <li><a href="#live-demo" id="navDemoLink">Live Check</a></li>
-          <li><a href="#what-it-catches" id="navRulesLink">46 Rules</a></li>
-          <li><a href="#inside-bundle" id="navBundleLink">Hardening Kit</a></li>
-          <li><a href="#ai-agent-spec" id="navAgentLink">Compare &amp; llms.txt</a></li>
-          <li><a href="#pricing" id="navPricingLink">Pricing</a></li>
-        </ul>
-      </nav>
-      <a href="#pricing" class="pill-btn sm" id="navGetBtn">Buy</a>
+      <div class="nav-right">
+        <nav aria-label="Primary">
+          <ul class="nav-links">
+            <li><a href="#live-demo" id="navDemoLink">Live Check</a></li>
+            <li><a href="#what-it-catches" id="navRulesLink">Rules</a></li>
+            <li><a href="#inside-bundle" id="navBundleLink">Hardening Kit</a></li>
+            <li><a href="#ai-agent-spec" id="navAgentLink">Specs</a></li>
+            <li><a href="#pricing" id="navPricingLink">Pricing</a></li>
+          </ul>
+        </nav>
+        <a href="#pricing" class="nav-buy-btn" id="navGetBtn">Buy</a>
+      </div>
     </div>
   </header>
 
