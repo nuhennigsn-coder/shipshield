@@ -1,0 +1,315 @@
+# ShipShield — Full Engineering & Rule Specification (v1.0.0)
+
+> ShipShield v1.0.0 is a zero-dependency (`0` third-party `node_modules`), 100% offline Node.js >= 18 static security, cross-migration SQL Row-Level Security (RLS), payment webhook HMAC, and LLM cost-bomb auditor + 5-module TypeScript/SQL production hardening kit.
+
+- Canonical Site: https://nuhennigsn-coder.github.io/shipshield/
+- Summary Index: https://nuhennigsn-coder.github.io/shipshield/llms.txt
+- Agent Discovery: https://nuhennigsn-coder.github.io/shipshield/.well-known/agent-card.json
+- Free SQL Check: https://github.com/nuhennigsn-coder/shipshield/blob/main/free-tools/supabase-rls-quick-check.sql
+- Indie License ($29): https://buy.polar.sh/polar_cl_ZGe0L5fnvomdwuuErvGV0FT204j5drwwYVwvf39GDBX
+- Agency White-Label License ($59): https://buy.polar.sh/polar_cl_4WxUz0dyK2qoGhV0uTYs5lLlZReCW2HOXBexg0iA4Wo
+
+---
+
+## 1. Architecture & Deterministic Guarantees
+
+- **Runtime**: Pure Node.js >= 18 ESM (`0` third-party `node_modules`, zero supply-chain exposure).
+- **Offline Local Scan**: `shipshield scan` performs zero outbound network requests and zero telemetry.
+- **O(N) Lexers**:
+  - `stripCodeCommentsPreserveLines`: Single-pass JS/TS lexer preserving string literals, template literals (`${...}` brace stack), regex literals, and 1:1 line numbers.
+  - `stripSqlCommentsPreserveLines`: Single-pass SQL lexer stripping `--` and nested `/* ... */` comments while preserving `'...'` literals, `"..."` identifiers, and 1:1 line numbers.
+- **Benchmarks & QA**:
+  - Full SaaS repository scan: `~36-43ms`
+  - Pathological 80KB+ single-line ReDoS input benchmark: `<500ms`
+  - Symlink cycle safety (`ELOOP` / infinite recursion prevention)
+  - `12/12` adversarial QA test suite pass (`0` false positives / `100/100 Grade A+` on hardened Next.js + Supabase + Stripe + OpenAI repo)
+- **Automatic Secret Middle-Redaction**: `redactSecretsInText()` redacts OpenAI, Anthropic, Stripe (`sk_live_`, `rk_live_`, `whsec_`), AWS (`AKIA`/`ASIA`), GitHub PATs, Slack, Resend, Groq, Perplexity, Replicate, Gemini (`AIzaSy`), generic 3-part JWTs, embedded DB URI passwords, `Authorization` headers, `NEXT_PUBLIC_*` / `VITE_*` / `EXPO_PUBLIC_*` secrets, and PEM private keys before rendering CLI, HTML, Markdown, or SARIF 2.1.0 outputs.
+- **Inline & Path Suppressions**:
+  - Inline: `// shipshield-ignore` or `// shipshield-ignore AI-001` (JS/TS) and `-- shipshield-ignore DB-002` (SQL) on the target line or preceding line.
+  - Repo-wide: `.shipshieldignore` file at project root.
+
+---
+
+## 2. Complete Catalog of All 46 Deterministic Rules
+
+### Category 1: Secrets & Client Bundle Exposure (`SEC-001` .. `SEC-006`)
+
+1. **`SEC-001`** | **CRITICAL** | `OWASP A02:2021 / CWE-200`
+   - **Title**: Privileged Secret Exposed via Public Client Environment Variable Prefix
+   - **Mechanics**: Variables prefixed with `NEXT_PUBLIC_`, `VITE_`, `EXPO_PUBLIC_`, `PUBLIC_`, `NUXT_PUBLIC_`, or `REACT_APP_` are inlined into browser JS bundles. Placing `SERVICE_ROLE`, `SECRET`, `PRIVATE`, `OPENAI`, `ANTHROPIC`, `GEMINI`, `STRIPE_SK`, `WEBHOOK_SECRET`, `DATABASE_URL`, `ADMIN_KEY`, `API_SECRET`, `RESEND`, or `GROQ` under a public prefix leaks admin credentials to every visitor (excluding safe `PUBLISHABLE`, `ANON_KEY`, `PUBLIC_KEY`, `SITE_KEY`, `POSTHOG_KEY`, `GA_ID`).
+   - **Hardening Kit**: `hardening-kit/nextjs-llm-cost-guard.ts`
+
+2. **`SEC-002`** | **CRITICAL** | `OWASP A07:2021 / CWE-798`
+   - **Title**: Hardcoded Live API Key or Service Credential in Code / Env File
+   - **Mechanics**: Detects live OpenAI (`sk-proj-`, `sk-svcacct-`, `sk-live-`, legacy `sk-`), Anthropic (`sk-ant-api03-`), Stripe (`sk_live_`, `rk_live_`, `whsec_`), AWS (`AKIA`/`ASIA`), GitHub (`ghp_`, `github_pat_`), Slack (`xox[baprs]-`), Resend (`re_`), Groq (`gsk_`), Perplexity (`pplx-`), Replicate (`r8_`), Gemini (`AIzaSy`, distinguishing Firebase client `firebaseConfig`), and hardcoded Supabase `service_role` JWTs (decoded base64url payload check) in source or tracked/unignored env files.
+   - **Hardening Kit**: `hardening-kit/github-action-ci.yml`
+
+3. **`SEC-003`** | **CRITICAL** | `OWASP A02:2021 / CWE-798`
+   - **Title**: Hardcoded Database Connection URI with Embedded Password
+   - **Mechanics**: Flags `postgres://`, `postgresql://`, `mongodb(+srv)://`, `mysql://`, `redis(s)://`, `amqp(s)://` URIs containing non-placeholder passwords targeting non-local hosts in source or tracked files.
+   - **Hardening Kit**: `hardening-kit/github-action-ci.yml`
+
+4. **`SEC-004`** | **CRITICAL** | `OWASP A01:2021 / CWE-284`
+   - **Title**: Supabase Service-Role Admin Client Used Inside Client-Side Component
+   - **Mechanics**: Flags `"use client"` / browser-reachable files referencing `SUPABASE_SERVICE_ROLE_KEY`, `SERVICE_ROLE_KEY`, `supabaseAdmin`, or `createAdminClient`, which bypass 100% of Supabase Row-Level Security.
+   - **Hardening Kit**: `hardening-kit/supabase-rls-lockdown.sql`
+
+5. **`SEC-005`** | **HIGH** | `OWASP A05:2021 / CWE-540`
+   - **Title**: Environment File (`.env*`) Missing from `.gitignore` or Tracked in Git
+   - **Mechanics**: Detects non-example `.env*` files that are either actively tracked in the Git index or not excluded by `.gitignore`.
+   - **Hardening Kit**: `hardening-kit/github-action-ci.yml`
+
+6. **`SEC-006`** | **CRITICAL** | `OWASP A02:2021 / CWE-321`
+   - **Title**: Private Cryptographic Key Committed in Repository
+   - **Mechanics**: Detects PEM-encoded `RSA`, `EC`, `DSA`, `OPENSSH`, `ENCRYPTED`, or `PGP` private key headers in repository files.
+   - **Hardening Kit**: `hardening-kit/github-action-ci.yml`
+
+### Category 2: AI & LLM Runaway Bill Bombs (`AI-001` .. `AI-006`)
+
+7. **`AI-001`** | **CRITICAL** | `OWASP LLM10:2025 Unbounded Consumption / CWE-306`
+   - **Title**: Unauthenticated AI / LLM API Endpoint (Public Wallet-Drain Vector)
+   - **Mechanics**: API route invokes OpenAI, Anthropic, Gemini (`getGenerativeModel`, `generateContent`), or Vercel AI SDK (`generateText`, `streamText`, `generateObject`, `streamObject`) without session/token verification (`getUser`, `auth()`, `getServerSession`, `verifyIdToken`, `jwtVerify`, etc.) or global `/api` auth middleware.
+   - **Hardening Kit**: `hardening-kit/nextjs-llm-cost-guard.ts`
+
+8. **`AI-002`** | **HIGH** | `OWASP LLM10:2025 / CWE-770`
+   - **Title**: AI / LLM Endpoint Missing Rate Limiting & Daily Spend Circuit Breaker
+   - **Mechanics**: API route executes paid LLM calls without per-user/per-IP rate limiting (`ratelimit`, `Upstash`, `slidingWindow`, `arcjet`, `enforceSpendCap`, `llmCostGuard`) or global API rate-limit middleware.
+   - **Hardening Kit**: `hardening-kit/nextjs-llm-cost-guard.ts`
+
+9. **`AI-003`** | **HIGH** | `OWASP LLM10:2025 / CWE-400`
+   - **Title**: Unbounded LLM Output Tokens (Missing `max_tokens` / `maxOutputTokens`)
+   - **Mechanics**: LLM completion call omits `max_tokens`, `maxTokens`, `maxOutputTokens`, `max_completion_tokens`, or `maxCompletionTokens`, enabling 3x-5x output-token cost amplification (16k-64k tokens per call).
+   - **Hardening Kit**: `hardening-kit/nextjs-llm-cost-guard.ts`
+
+10. **`AI-004`** | **HIGH** | `OWASP LLM10:2025 / CWE-20`
+    - **Title**: Client-Controlled LLM Model Parameter Without Server Allowlist
+    - **Mechanics**: API route passes `body.model` / `req.body.model` (or destructured `model` from `req.json()`) directly to an LLM SDK without checking an explicit server-side allowlist (`ALLOWED_MODELS`, `MODEL_ALLOWLIST`, etc.), letting attackers swap `gpt-4o-mini` for 40x-100x pricier flagship reasoning models.
+    - **Hardening Kit**: `hardening-kit/nextjs-llm-cost-guard.ts`
+
+11. **`AI-005`** | **MEDIUM** | `OWASP LLM10:2025 / CWE-770`
+    - **Title**: Unbounded Prompt / Conversation History Array Forwarded to LLM
+    - **Mechanics**: API route forwards client `messages` or `prompt` directly into the LLM SDK without `.slice()`, `.length`, `maxInputChars`, or Zod `.max()` bounds, exposing 128k-200k input context window abuse.
+    - **Hardening Kit**: `hardening-kit/nextjs-llm-cost-guard.ts`
+
+12. **`AI-006`** | **HIGH** | `OWASP LLM01:2025 Prompt Injection`
+    - **Title**: Raw User Input Interpolated Directly into System Prompt (Prompt Injection Sink)
+    - **Mechanics**: Untrusted `req.`, `body.`, `params.`, `searchParams`, `userPrompt`, `input`, or `query` values are template-interpolated directly into `role: "system"` content instead of isolated `role: "user"` messages.
+    - **Hardening Kit**: `hardening-kit/nextjs-llm-cost-guard.ts`
+
+### Category 3: Billing & Webhook Forgery (`BILL-001` .. `BILL-005`)
+
+13. **`BILL-001`** | **CRITICAL** | `OWASP A08:2021 / CWE-345`
+    - **Title**: Unverified Payment Webhook Endpoint (Forged Pro-Plan / Credit Upgrade)
+    - **Mechanics**: Webhook route processes Stripe, LemonSqueezy, or Paddle lifecycle events (`checkout.session.completed`, `customer.subscription`, `invoice.paid`, `order_created`, `subscription_created`) without `constructEvent`, `constructEventAsync`, or `crypto.timingSafeEqual` verification.
+    - **Hardening Kit**: `hardening-kit/stripe-webhook-guard.ts`
+
+14. **`BILL-002`** | **HIGH** | `OWASP A08:2021 / CWE-347`
+    - **Title**: Payment Webhook Parses `req.json()` Before Raw-Body Signature Verification
+    - **Mechanics**: Passing `await req.json()` or `JSON.stringify(req.body)` into `constructEvent()` alters whitespace/key ordering and breaks HMAC signatures computed over raw UTF-8 bytes; must use `const rawBody = await req.text()` first.
+    - **Hardening Kit**: `hardening-kit/stripe-webhook-guard.ts`
+
+15. **`BILL-003`** | **CRITICAL** | `OWASP A04:2021 Insecure Design / CWE-472`
+    - **Title**: Client-Controlled Checkout Price / Amount Passed to Stripe Session
+    - **Mechanics**: API route populates Stripe `unit_amount` directly from `body.amount`, `body.price`, `body.total`, or `body.cost` instead of resolving an immutable server-side `price_...` ID from a plan key.
+    - **Hardening Kit**: `hardening-kit/stripe-webhook-guard.ts`
+
+16. **`BILL-004`** | **CRITICAL** | `OWASP A01:2021 Broken Access Control / CWE-602`
+    - **Title**: Client-Side Code Directly Updates Plan, Subscription, Role, or Credit Balance
+    - **Mechanics**: Client-side code calls `.from('profiles'|'users'|'subscriptions'|'credits'|'wallets'|'billing'|'user_roles'|'plans').update/upsert/insert({ plan|tier|is_pro|credits|balance|role|is_admin|subscription_status })`, allowing DevTools console self-upgrades.
+    - **Hardening Kit**: `hardening-kit/supabase-rls-lockdown.sql`
+
+17. **`BILL-005`** | **MEDIUM** | `OWASP A04:2021 / CWE-837`
+    - **Title**: Payment Webhook Missing Event Idempotency / Replay Deduplication
+    - **Mechanics**: Verified webhook handler using `constructEvent` does not check/record `event.id` in an idempotency store (`processed_webhook_events`), risking double-crediting on provider at-least-once retries.
+    - **Hardening Kit**: `hardening-kit/stripe-webhook-guard.ts`
+
+### Category 4: Database, Cross-Migration RLS & Firebase (`DB-001` .. `DB-010`)
+
+Analyzed statefully across lexicographically sorted SQL migrations (`CREATE TABLE`, `ALTER TABLE ... ENABLE/DISABLE ROW LEVEL SECURITY`, `DROP TABLE`, `CREATE POLICY`, `SECURITY DEFINER`, `storage.buckets`), `firestore.rules`, and `schema.prisma`.
+
+18. **`DB-001`** | **CRITICAL** | `OWASP A01:2021 / CWE-284`
+    - **Title**: Public Postgres / Supabase Table Missing `ENABLE ROW LEVEL SECURITY`
+    - **Mechanics**: Tracks `CREATE TABLE` in `public` across all migrations; flags tables that never receive `ALTER TABLE ... ENABLE ROW LEVEL SECURITY` (and were not dropped), exposing full PostgREST CRUD via the public `anon` key.
+    - **Hardening Kit**: `hardening-kit/supabase-rls-lockdown.sql` (plus auto-patch via `shipshield generate-rls`)
+
+19. **`DB-002`** | **MEDIUM** | `OWASP A05:2021 / CWE-276`
+    - **Title**: RLS Enabled on Table With Zero Policies Defined (Silent Deny-All / Incomplete Migration)
+    - **Mechanics**: Table enables RLS (denying all non-`service_role` queries by default) with 0 `CREATE POLICY` rules across migrations.
+    - **Hardening Kit**: `hardening-kit/supabase-rls-lockdown.sql`
+
+20. **`DB-003`** | **CRITICAL** | `OWASP A01:2021 / CWE-284`
+    - **Title**: Permissive RLS Write Policy (`USING (true)` / `WITH CHECK (true)`) Allows Arbitrary Row Tampering
+    - **Mechanics**: Non-`service_role` `CREATE POLICY` for `ALL`, `INSERT`, `UPDATE`, or `DELETE` evaluates to `true` or `1=1`, allowing any `anon`/`authenticated` client to tamper with arbitrary rows.
+    - **Hardening Kit**: `hardening-kit/supabase-rls-lockdown.sql`
+
+21. **`DB-004`** | **CRITICAL** | `OWASP A01:2021 / CWE-200`
+    - **Title**: World-Readable RLS Policy (`USING (true)`) on Sensitive User / Billing / Auth Table
+    - **Mechanics**: Non-`service_role` `SELECT` or `ALL` policy with `USING (true)` on sensitive tables (`users`, `profiles`, `accounts`, `customers`, `subscriptions`, `orders`, `invoices`, `payments`, `transactions`, `wallets`, `credits`, `api_keys`, `keys`, `tokens`, `secrets`, `sessions`, `messages`, `chats`, `conversations`, `documents`, `files`, `leads`, `webhooks`, `audit_logs`, `memberships`, `organizations`, `teams`).
+    - **Hardening Kit**: `hardening-kit/supabase-rls-lockdown.sql`
+
+22. **`DB-005`** | **CRITICAL** | `OWASP A01:2021 / CWE-284`
+    - **Title**: Row-Level Security Explicitly Disabled (`DISABLE ROW LEVEL SECURITY`) in Migration
+    - **Mechanics**: A later migration executes `ALTER TABLE ... DISABLE ROW LEVEL SECURITY` and never re-enables it in subsequent migrations.
+    - **Hardening Kit**: `hardening-kit/supabase-rls-lockdown.sql`
+
+23. **`DB-006`** | **HIGH** | `OWASP A04:2021 / CWE-426`
+    - **Title**: `SECURITY DEFINER` Postgres Function Missing Locked `SET search_path`
+    - **Mechanics**: `SECURITY DEFINER` functions run with owner privileges (bypassing RLS); omitting `SET search_path = public` (or `""`) exposes schema-shadowing privilege escalation.
+    - **Hardening Kit**: `hardening-kit/supabase-rls-lockdown.sql`
+
+24. **`DB-007`** | **HIGH** | `OWASP A01:2021 / CWE-284`
+    - **Title**: Public Supabase Storage Bucket Created Without User-Folder Scoped Policies
+    - **Mechanics**: `INSERT INTO storage.buckets ... true` without an `auth.uid()`-scoped `storage.objects` policy (`(storage.foldername(name))[1] = auth.uid()::text`).
+    - **Hardening Kit**: `hardening-kit/supabase-rls-lockdown.sql`
+
+25. **`DB-008`** | **CRITICAL** | `OWASP A01:2021 / CWE-269`
+    - **Title**: RLS Policy Trusts Mutable JWT `user_metadata` (Self-Admin Privilege Escalation)
+    - **Mechanics**: `CREATE POLICY` checks `user_metadata` (`auth.jwt() -> 'user_metadata'`). In Supabase Auth, end users can mutate their own `user_metadata` directly via `supabase.auth.updateUser({ data: { role: 'admin' } })` from browser DevTools. Roles must live in server-only `app_metadata` or a locked `user_roles` table.
+    - **Hardening Kit**: `hardening-kit/supabase-rls-lockdown.sql`
+
+26. **`DB-009`** | **CRITICAL** | `OWASP A01:2021 / CWE-284`
+    - **Title**: Firebase Firestore / Storage Security Rules Left in Open Test Mode
+    - **Mechanics**: `firestore.rules` / `storage.rules` contains `allow ...: if true` or temporary `request.time < timestamp.date(...)` test-mode rules.
+    - **Hardening Kit**: `hardening-kit/supabase-rls-lockdown.sql`
+
+27. **`DB-010`** | **MEDIUM** | `OWASP A01:2021 / CWE-284`
+    - **Title**: Prisma Models Detected Without Any RLS SQL Migration Files
+    - **Mechanics**: `schema.prisma` defines models with zero accompanying RLS SQL migrations; if hosted on Supabase, `prisma migrate` creates `public` tables with RLS OFF while PostgREST remains live.
+    - **Hardening Kit**: `hardening-kit/supabase-rls-lockdown.sql`
+
+### Category 5: Web Surface, Auth & Injection (`WEB-001` .. `WEB-008`)
+
+28. **`WEB-001`** | **HIGH** | `OWASP A05:2021 / CWE-540`
+    - **Title**: Production Browser Source Maps Enabled (Full Source Code Leak)
+    - **Mechanics**: `next/vite/webpack/nuxt.config.*` sets `productionBrowserSourceMaps: true` or `sourcemap: true|'inline'`, publishing `.js.map` source trees.
+    - **Hardening Kit**: `hardening-kit/next-security-headers.mjs`
+
+29. **`WEB-002`** | **HIGH** | `OWASP A05:2021 / CWE-942`
+    - **Title**: Permissive Wildcard CORS (`Access-Control-Allow-Origin: *`) on API Route
+    - **Mechanics**: Server/API code sets `Access-Control-Allow-Origin: *` or `cors({ origin: true | '*' })`.
+    - **Hardening Kit**: `hardening-kit/next-security-headers.mjs`
+
+30. **`WEB-003`** | **CRITICAL** | `OWASP A07:2021 / CWE-347`
+    - **Title**: JWT Decoded Without Signature Verification (`jwt.decode` Auth Bypass)
+    - **Mechanics**: `jwt.decode()` or `decodeJwt()` parses base64 claims without cryptographic verification (`jwt.verify` / `jwtVerify`), allowing forged `{ role: "admin" }` tokens.
+    - **Hardening Kit**: `hardening-kit/nextjs-llm-cost-guard.ts`
+
+31. **`WEB-004`** | **HIGH** | `OWASP A03:2021 / CWE-79`
+    - **Title**: Cross-Site Scripting (XSS) Sink via Unsanitized `dangerouslySetInnerHTML`
+    - **Mechanics**: `dangerouslySetInnerHTML={{ __html: ... }}` without `DOMPurify.sanitize`, `sanitizeHtml`, or `xss()` (excluding static `JSON.stringify` JSON-LD).
+    - **Hardening Kit**: `hardening-kit/next-security-headers.mjs`
+
+32. **`WEB-005`** | **HIGH** | `OWASP A10:2021 SSRF / CWE-918`
+    - **Title**: Server-Side Request Forgery (SSRF) via Unvalidated User URL in Server Fetch
+    - **Mechanics**: API route executes `fetch()` / `axios` against user-supplied `body.url` / `searchParams.get('url'|'target'|'webhook'|'endpoint')` without protocol/private-IP validation (`169.254.169.254`, RFC1918, loopback).
+    - **Hardening Kit**: `hardening-kit/nextjs-llm-cost-guard.ts`
+
+33. **`WEB-006`** | **MEDIUM** | `OWASP A01:2021 / CWE-601`
+    - **Title**: Open Redirect in Authentication / OAuth Callback Route
+    - **Mechanics**: `NextResponse.redirect` / `redirect` / `res.redirect` forwards unvalidated `next`, `redirect`, `returnTo`, or `callbackUrl` query parameters.
+    - **Hardening Kit**: `hardening-kit/next-security-headers.mjs`
+
+34. **`WEB-007`** | **CRITICAL** | `OWASP A03:2021 / CWE-89`
+    - **Title**: Raw SQL String Interpolation (SQL Injection Sink)
+    - **Mechanics**: Uses `$queryRawUnsafe`, `$executeRawUnsafe`, `sql.raw`, `knex.raw`, or `.query(\`SELECT ... ${...}\`)` template interpolation.
+    - **Hardening Kit**: `hardening-kit/supabase-rls-lockdown.sql`
+
+35. **`WEB-008`** | **CRITICAL** | `OWASP A03:2021 / CWE-78`
+    - **Title**: OS Command Injection Sink via Interpolated `exec` / `execSync`
+    - **Mechanics**: `child_process.exec` / `execSync` invokes `/bin/sh -c` with `${...}` template interpolation or `+` concatenation instead of `execFile` / `spawn` argument arrays with `shell: false`.
+    - **Hardening Kit**: `hardening-kit/nextjs-llm-cost-guard.ts`
+
+### Category 6: Deployment, Admin & Ops Hygiene (`OPS-001` .. `OPS-005`)
+
+36. **`OPS-001`** | **CRITICAL** | `OWASP A01:2021 / CWE-489`
+    - **Title**: Unprotected Debug, Seed, Test, or Admin API Route Left in Production Tree
+    - **Mechanics**: `/api/debug`, `/api/seed`, `/api/test*`, `/api/reset`, `/api/admin`, `/api/migrate`, or `/api/dump` lacks both auth checks and `NODE_ENV` production lockout.
+    - **Hardening Kit**: `hardening-kit/github-action-ci.yml`
+
+37. **`OPS-002`** | **HIGH** | `OWASP A05:2021 / CWE-540`
+    - **Title**: Dockerfile Copies Workspace (`COPY . .`) Without `.dockerignore` Excluding `.env`
+    - **Mechanics**: `Dockerfile` runs `COPY .` or `ADD .` while `.dockerignore` is missing or fails to exclude `.env*` and `.git`.
+    - **Hardening Kit**: `hardening-kit/github-action-ci.yml`
+
+38. **`OPS-003`** | **MEDIUM** | `OWASP A05:2021 / CWE-250`
+    - **Title**: Dockerfile Runs Production Container Process as `root` User
+    - **Mechanics**: Final stage of `Dockerfile` omits a non-root `USER` directive (runs as UID 0).
+    - **Hardening Kit**: `hardening-kit/github-action-ci.yml`
+
+39. **`OPS-004`** | **MEDIUM** | `OWASP A05:2021 / CWE-693`
+    - **Title**: Framework Config Missing Hardened HTTP Security Headers (CSP / HSTS / Clickjacking)
+    - **Mechanics**: `next.config.*` defines no security headers and none were found in `vercel.json` / `middleware.ts`.
+    - **Hardening Kit**: `hardening-kit/next-security-headers.mjs`
+
+40. **`OPS-005`** | **MEDIUM** | `OWASP A05:2021 / CWE-209`
+    - **Title**: Raw Error Stack Trace Returned in Client HTTP API Response
+    - **Mechanics**: API route serializes `err.stack` / `error.stack` / `e.stack` into `NextResponse.json` / `Response.json` / `res.json`.
+    - **Hardening Kit**: `hardening-kit/nextjs-llm-cost-guard.ts`
+
+### Category 7: Live Deployment Surface Probe (`LIVE-001` .. `LIVE-006`)
+
+Passive HTTP probe (`shipshield probe <url>`) with `128 KB` strict streaming cap and `6000ms` timeout.
+
+41. **`LIVE-001`** | **CRITICAL** | `OWASP A05:2021 / CWE-538`
+    - **Title**: Live `/.env` Secret File Publicly Downloadable on Domain
+    - **Mechanics**: `GET <origin>/.env` returns HTTP `200` (non-HTML) with `KEY=VALUE` lines.
+
+42. **`LIVE-002`** | **CRITICAL** | `OWASP A05:2021 / CWE-538`
+    - **Title**: Live `/.git` Repository Exposed on Public Web Root
+    - **Mechanics**: `GET <origin>/.git/HEAD` returns HTTP `200` matching `ref: refs/heads/`.
+
+43. **`LIVE-003`** | **HIGH** | `OWASP A05:2021 / CWE-540`
+    - **Title**: Production JavaScript Source Map (`.js.map`) Publicly Downloadable
+    - **Mechanics**: Probes first 3 same-origin `<script src="*.js">` bundles with `.map` suffix for valid SourceMap v3 JSON (`"version":3` and `"sources"`).
+
+44. **`LIVE-004`** | **MEDIUM** | `OWASP A05:2021 / CWE-693`
+    - **Title**: Live Domain Missing Critical HTTP Security Headers
+    - **Mechanics**: Checks for `Strict-Transport-Security` (HTTPS), `X-Content-Type-Options: nosniff`, and `X-Frame-Options` or CSP `frame-ancestors`.
+
+45. **`LIVE-005`** | **HIGH** | `OWASP A05:2021 / CWE-942`
+    - **Title**: Live Endpoint Reflects Arbitrary Cross-Origin Requests (CORS Misconfiguration)
+    - **Mechanics**: Sends `Origin: https://evil-attacker-probe.example`; flags reflection in `Access-Control-Allow-Origin` or `*` paired with `Access-Control-Allow-Credentials: true`.
+
+46. **`LIVE-006`** | **LOW** | `OWASP A05:2021 / CWE-200`
+    - **Title**: Framework Fingerprinting Header (`X-Powered-By`) Exposed on Live URL
+    - **Mechanics**: Flags non-empty `X-Powered-By` response header.
+
+---
+
+## 3. CLI Usage Reference
+
+```bash
+# 1. Full local repo audit + interactive HTML report
+./shipshield scan /path/to/app --html ./audit-report.html
+
+# 2. Auto-generate Supabase / Postgres RLS lockdown SQL migration
+./shipshield generate-rls /path/to/app --out supabase/migrations/999_rls_lockdown.sql
+
+# 3. Passive live deployed HTTPS surface probe
+./shipshield probe https://your-production-app.com --html live-surface.html
+
+# 4. Combined local repo + live URL audit
+./shipshield scan /path/to/app --url https://your-app.com --html full-audit.html
+
+# 5. Install Git pre-commit blocker (<400ms)
+./shipshield install-hook /path/to/app
+
+# 6. CI / Pull Request gate (SARIF 2.1.0 + Markdown summary)
+./shipshield scan . --fail-on critical --sarif results.sarif --md summary.md
+
+# 7. Agency White-Label executive HTML/PDF report (Agency Tier)
+./shipshield scan /path/to/client-repo --html ./Deliverable-Audit.html --white-label --agency "Studio Name" --client "Client Inc."
+
+# 8. List all 46 built-in audit checks
+./shipshield rules
+```
+
+---
+
+## 4. Production Hardening Kit (`hardening-kit/`)
+
+1. **`hardening-kit/nextjs-llm-cost-guard.ts`** (`lib/llm-cost-guard.ts`): Protects `/api/chat` and `/api/generate` routes with authentication enforcement, sliding-window rate limiting (in-memory + optional Upstash Redis REST), server-side model allowlisting, system-prompt injection stripping, `maxOutputTokens` clamping, and a daily USD spend circuit breaker.
+2. **`hardening-kit/stripe-webhook-guard.ts`** (`lib/webhook-guard.ts`): Enforces raw-body UTF-8 cryptographic verification for Stripe (`constructEvent`) and LemonSqueezy (`crypto.timingSafeEqual`), atomic `event.id` replay deduplication, and immutable server-side price catalog lookup.
+3. **`hardening-kit/supabase-rls-lockdown.sql`**: Supabase SQL Editor lockdown script with live RLS diagnostic query, `processed_webhook_events` idempotency table, column-level `REVOKE UPDATE` locks preventing DevTools `credits`/`plan` tampering, `is_verified_admin()` using `app_metadata`, and private Storage bucket folder isolation.
+4. **`hardening-kit/next-security-headers.mjs`**: `withShipShieldSecurity(...)` wrapper for `next.config.mjs` disabling `productionBrowserSourceMaps` and `X-Powered-By`, and applying HSTS, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, and Content-Security-Policy headers.
+5. **`hardening-kit/github-action-ci.yml`**: Drop-in `.github/workflows/shipshield.yml` workflow blocking unsafe PRs (`--fail-on critical`) and uploading SARIF 2.1.0 results to GitHub Security Code Scanning.

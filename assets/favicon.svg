@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <radialGradient id="favGlow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#070B14" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#070B14"/>
+  <rect x="1" y="1" width="62" height="62" rx="13" fill="none" stroke="#1E293B" stroke-width="1"/>
+  <circle cx="32" cy="31" r="26" fill="url(#favGlow)"/>
+  <polygon points="32.00,51.39 44.03,35.68 19.97,35.68" fill="#082524" stroke="#34D399" stroke-width="0.85" stroke-linejoin="round"/>
+  <polygon points="32.00,14.08 19.97,21.79 19.97,35.68" fill="#D5E5E9" stroke="#E2E8F0" stroke-width="0.85" stroke-linejoin="round"/>
+  <polygon points="32.00,14.08 44.03,35.68 44.03,21.79" fill="#1D6E56" stroke="#34D399" stroke-width="0.85" stroke-linejoin="round"/>
+  <polygon points="32.00,14.08 19.97,35.68 44.03,35.68" fill="#0D7D5C" stroke="#34D399" stroke-width="0.85" stroke-linejoin="round"/>
+  <polyline points="32.00,14.08 44.03,35.68 32.00,51.39" fill="none" stroke="#E2E8F0" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+</svg>
