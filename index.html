@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShipShield — Offline Security, Supabase RLS &amp; AI Cost-Bomb Auditor</title>
+  <meta name="description" content="Audit your Next.js, Supabase, Stripe, and AI codebase 100% offline in under 2 seconds. Catch open RLS tables, $5,000/day LLM wallet drains, forged webhooks, and leaked secrets before you ship." />
+  <meta property="og:title" content="ShipShield — Ship AI &amp; SaaS Apps Without $5,000 Billing Bombs or Open RLS Tables" />
+  <meta property="og:description" content="Zero-dependency offline CLI + Auto-Generated Supabase RLS SQL + White-Label Client PDF Reports + Drop-In Hardening Kit." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://nuhennigsn-coder.github.io/shipshield/" />
+  <meta property="og:image" content="https://nuhennigsn-coder.github.io/shipshield/cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ShipShield — Offline Security, Supabase RLS &amp; AI Cost-Bomb Auditor" />
+  <meta name="twitter:image" content="https://nuhennigsn-coder.github.io/shipshield/cover.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: hsl(222, 47%, 7%);
+      --bg-dark-elevated: hsl(222, 41%, 11%);
+      --bg-dark-panel: hsl(220, 38%, 14%);
+      --bg-light: hsl(210, 33%, 98%);
+      --bg-white: hsl(0, 0%, 100%);
+      --ink-on-dark: hsl(210, 40%, 98%);
+      --ink-muted-dark: hsl(215, 20%, 68%);
+      --ink-on-light: hsl(222, 47%, 11%);
+      --ink-muted-light: hsl(215, 16%, 42%);
+      --border-dark: hsl(218, 30%, 20%);
+      --border-light: hsl(214, 28%, 88%);
+      --emerald: hsl(160, 84%, 39%);
+      --emerald-hover: hsl(160, 84%, 34%);
+      --emerald-soft: hsl(152, 76%, 95%);
+      --emerald-ink: hsl(163, 88%, 20%);
+      --crimson: hsl(0, 74%, 54%);
+      --crimson-soft: hsl(0, 86%, 97%);
+      --amber: hsl(38, 92%, 50%);
+      --amber-soft: hsl(48, 96%, 95%);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-elevated: 0 20px 45px -15px rgba(2, 6, 23, 0.45);
+      --shadow-card: 0 2px 6px rgba(15, 23, 42, 0.05), 0 12px 28px -8px rgba(15, 23, 42, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink-on-light);
+      background: var(--bg-light);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    code, pre, .mono {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    .site-header {
+      background: var(--bg-dark);
+      border-bottom: 1px solid var(--border-dark);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink-on-dark);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.025em;
+    }
+
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      background: var(--emerald);
+      color: hsl(164, 86%, 10%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .nav-links a {
+      color: var(--ink-muted-dark);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink-on-dark);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--emerald);
+      color: hsl(165, 90%, 8%);
+      font-weight: 700;
+    }
+
+    .btn-primary:hover {
+      background: var(--emerald-hover);
+    }
+
+    .btn-secondary-dark {
+      background: var(--bg-dark-elevated);
+      color: var(--ink-on-dark);
+      border-color: var(--border-dark);
+    }
+
+    .btn-secondary-dark:hover {
+      background: var(--bg-dark-panel);
+    }
+
+    .btn-dark-solid {
+      background: var(--ink-on-light);
+      color: var(--bg-white);
+      font-weight: 700;
+    }
+
+    .btn-dark-solid:hover {
+      background: hsl(222, 47%, 18%);
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--bg-dark);
+      color: var(--ink-on-dark);
+      padding: 76px 0 84px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--emerald);
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 4.3vw, 50px);
+      line-height: 1.1;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      margin-bottom: 20px;
+      color: var(--ink-on-dark);
+    }
+
+    .hero-lead {
+      font-size: 17px;
+      color: var(--ink-muted-dark);
+      max-width: 560px;
+      margin-bottom: 28px;
+      line-height: 1.65;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .cmd-copy-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: hsl(222, 45%, 5%);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-sm);
+      padding: 9px 14px;
+      font-size: 13px;
+      color: hsl(210, 30%, 86%);
+    }
+
+    .cmd-prompt {
+      color: var(--emerald);
+      user-select: none;
+    }
+
+    .mini-copy {
+      background: var(--bg-dark-panel);
+      border: 1px solid var(--border-dark);
+      color: var(--ink-on-dark);
+      border-radius: 4px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 24px;
+      font-size: 13px;
+      color: var(--ink-muted-dark);
+    }
+
+    .trust-strip span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .check-dot {
+      color: var(--emerald);
+      font-weight: 800;
+    }
+
+    /* Terminal Showcase Card */
+    .terminal-card {
+      background: hsl(223, 47%, 5%);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-elevated);
+      overflow: hidden;
+    }
+
+    .term-header {
+      background: var(--bg-dark-elevated);
+      border-bottom: 1px solid var(--border-dark);
+      padding: 11px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--ink-muted-dark);
+    }
+
+    .term-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .term-dots i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: hsl(218, 22%, 28%);
+      display: inline-block;
+    }
+
+    .term-body {
+      padding: 18px 20px;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: hsl(214, 32%, 88%);
+      overflow-x: auto;
+    }
+
+    .t-crit {
+      background: hsla(0, 74%, 54%, 0.18);
+      color: hsl(0, 90%, 74%);
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 3px;
+    }
+
+    .t-high {
+      color: hsl(38, 95%, 68%);
+      font-weight: 700;
+    }
+
+    .t-dim { color: hsl(215, 16%, 54%); }
+    .t-green { color: hsl(156, 78%, 58%); }
+    .t-path { color: hsl(198, 88%, 72%); }
+
+    /* Interactive Live Browser Scanner Section */
+    .playground-section {
+      padding: 80px 0;
+      background: var(--bg-white);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .section-intro {
+      max-width: 720px;
+      margin-bottom: 36px;
+    }
+
+    .section-kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--emerald-ink);
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: clamp(26px, 3.2vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.028em;
+      line-height: 1.18;
+      margin-bottom: 12px;
+    }
+
+    .section-sub {
+      font-size: 16px;
+      color: var(--ink-muted-light);
+    }
+
+    .preset-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .preset-tab {
+      background: var(--bg-light);
+      border: 1px solid var(--border-light);
+      color: var(--ink-on-light);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .preset-tab:hover {
+      border-color: hsl(214, 24%, 72%);
+    }
+
+    .preset-tab.active {
+      background: var(--ink-on-light);
+      color: var(--bg-white);
+      border-color: var(--ink-on-light);
+    }
+
+    .workbench {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .editor-pane, .results-pane {
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-white);
+      box-shadow: var(--shadow-card);
+    }
+
+    .pane-topbar {
+      padding: 11px 16px;
+      background: var(--bg-light);
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted-light);
+    }
+
+    #liveCodeInput {
+      width: 100%;
+      min-height: 360px;
+      flex: 1;
+      border: none;
+      outline: none;
+      resize: vertical;
+      background: var(--bg-dark);
+      color: hsl(210, 38%, 93%);
+      padding: 16px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12.5px;
+      line-height: 1.6;
+    }
+
+    .results-summary {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .live-score-pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: var(--radius-sm);
+    }
+
+    .score-bad {
+      background: var(--crimson-soft);
+      color: hsl(0, 72%, 38%);
+      border: 1px solid hsl(0, 80%, 88%);
+    }
+
+    .score-good {
+      background: var(--emerald-soft);
+      color: var(--emerald-ink);
+      border: 1px solid hsl(152, 62%, 80%);
+    }
+
+    .live-findings-list {
+      padding: 16px;
+      overflow-y: auto;
+      max-height: 340px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .live-finding-item {
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 12px 14px;
+      background: var(--bg-light);
+    }
+
+    .lf-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+      font-size: 12px;
+    }
+
+    .lf-badge {
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 700;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+
+    .lf-crit { background: var(--crimson-soft); color: hsl(0, 74%, 40%); }
+    .lf-high { background: var(--amber-soft); color: hsl(32, 88%, 32%); }
+
+    .lf-title {
+      font-weight: 700;
+      font-size: 13.5px;
+      margin-bottom: 4px;
+    }
+
+    .lf-fix {
+      font-size: 12.5px;
+      color: var(--ink-muted-light);
+    }
+
+    .unlock-bar {
+      padding: 12px 16px;
+      background: hsl(222, 47%, 10%);
+      color: var(--ink-on-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 12.5px;
+    }
+
+    /* Problem / Forensic Reality Section */
+    .forensic-section {
+      padding: 80px 0;
+      background: var(--bg-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 36px;
+    }
+
+    .pillar-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 26px 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .pillar-metric {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--crimson);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+
+    .pillar-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 10px;
+    }
+
+    .pillar-card p {
+      font-size: 14.5px;
+      color: var(--ink-muted-light);
+      margin-bottom: 14px;
+    }
+
+    .pillar-rules {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: var(--ink-on-light);
+      background: var(--bg-light);
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-light);
+    }
+
+    /* What's Inside the ZIP Bundle */
+    .bundle-section {
+      padding: 80px 0;
+      background: var(--bg-white);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .bundle-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 36px;
+      align-items: start;
+      margin-top: 32px;
+    }
+
+    .file-tree {
+      background: var(--bg-dark);
+      color: hsl(210, 35%, 90%);
+      padding: 24px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      line-height: 1.75;
+      overflow-x: auto;
+    }
+
+    .deliverables-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .deliv-item {
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .deliv-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .deliv-item h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .deliv-item p {
+      font-size: 14.5px;
+      color: var(--ink-muted-light);
+    }
+
+    /* Pricing */
+    .pricing-section {
+      padding: 84px 0;
+      background: var(--bg-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 26px;
+      max-width: 880px;
+      margin: 40px auto 0;
+    }
+
+    .price-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 32px 30px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .price-card.featured {
+      border: 2px solid var(--ink-on-light);
+      position: relative;
+    }
+
+    .tier-tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--emerald-ink);
+      margin-bottom: 8px;
+    }
+
+    .tier-name {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .tier-desc {
+      font-size: 14px;
+      color: var(--ink-muted-light);
+      margin-bottom: 20px;
+    }
+
+    .price-amount {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .price-dollar {
+      font-size: 44px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+
+    .price-term {
+      font-size: 13px;
+      color: var(--ink-muted-light);
+      font-weight: 500;
+    }
+
+    .feature-checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 28px;
+      font-size: 14px;
+    }
+
+    .feature-checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .feature-checklist li::before {
+      content: "✓";
+      color: var(--emerald);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .price-card .btn {
+      width: 100%;
+      padding: 13px 20px;
+      font-size: 15px;
+    }
+
+    /* FAQ */
+    .faq-section {
+      padding: 76px 0;
+      background: var(--bg-white);
+    }
+
+    .faq-list {
+      max-width: 780px;
+      margin: 32px auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    details.faq-item {
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      background: var(--bg-light);
+    }
+
+    details.faq-item summary {
+      font-weight: 700;
+      font-size: 15.5px;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.faq-item summary::after {
+      content: "+";
+      font-family: "JetBrains Mono", monospace;
+      font-size: 18px;
+      color: var(--ink-muted-light);
+    }
+
+    details.faq-item[open] summary::after {
+      content: "−";
+    }
+
+    details.faq-item p {
+      margin-top: 12px;
+      font-size: 14.5px;
+      color: var(--ink-muted-light);
+    }
+
+    .site-footer {
+      background: var(--bg-dark);
+      color: var(--ink-muted-dark);
+      padding: 36px 0;
+      font-size: 13px;
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid,
+      .workbench,
+      .pillars-grid,
+      .bundle-layout,
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        padding: 52px 0 60px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a href="#" class="brand" id="navBrandLink">
+        <span class="brand-icon">SS</span>
+        <span>ShipShield</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#live-demo" id="navDemoLink">Live Browser Demo</a>
+        <a href="#what-it-catches" id="navRulesLink">46 Audit Rules</a>
+        <a href="#inside-bundle" id="navBundleLink">Hardening Kit</a>
+        <a href="#pricing" id="navPricingLink">Pricing</a>
+        <a href="#faq" id="navFaqLink">FAQ</a>
+      </nav>
+      <a href="#pricing" class="btn btn-primary" id="navGetBtn">Get ShipShield — $29</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">100% OFFLINE • ZERO DEPENDENCIES • NODE 18+ CLI</div>
+          <h1>Stop shipping AI apps with $5,000 billing bombs and wide-open Supabase tables.</h1>
+          <p class="hero-lead">
+            AI coding tools write features fast—and silently leave unauthenticated OpenAI routes, missing Row-Level Security migrations, forged Stripe webhooks, and <code>NEXT_PUBLIC_</code> secrets in your bundle. ShipShield audits your entire repo locally in under 2 seconds and hands you drop-in fixes.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#pricing" class="btn btn-primary" id="heroBuyBtn">Download Instant Access — $29</a>
+            <a href="#live-demo" class="btn btn-secondary-dark" id="heroDemoBtn">Test Live Scanner Below</a>
+          </div>
+          <div class="cmd-copy-bar mono">
+            <span><span class="cmd-prompt">$</span> ./shipshield scan ./my-saas --html audit-report.html</span>
+            <button type="button" class="mini-copy" id="copyCliCmdBtn">Copy</button>
+          </div>
+          <div class="trust-strip">
+            <span><b class="check-dot">✓</b> Zero cloud uploads or telemetry</span>
+            <span><b class="check-dot">✓</b> Zero third-party npm packages</span>
+            <span><b class="check-dot">✓</b> One-time payment, lifetime source</span>
+          </div>
+        </div>
+
+        <div class="terminal-card" aria-label="Sample terminal scan output">
+          <div class="term-header mono">
+            <div class="term-dots"><i></i><i></i><i></i></div>
+            <span>shipshield scan ./acme-ai-saas</span>
+          </div>
+          <pre class="term-body mono"><code>🛡️  <strong>ShipShield v1.0.0</strong> — Pre-Launch Audit
+<span class="t-dim">──────────────────────────────────────────────────────</span>
+Stack: Next.js, Supabase, Stripe, OpenAI  |  Time: 36ms
+
+1. <span class="t-crit">CRITICAL</span> <strong>AI-001</strong> — Unauthenticated LLM Endpoint
+   <span class="t-path">app/api/chat/route.ts:13</span>  ($4,800/24h drain risk)
+   <span class="t-green">↳ Fix:</span> Drop in hardening-kit/nextjs-llm-cost-guard.ts
+
+2. <span class="t-crit">CRITICAL</span> <strong>DB-001</strong> — Public Table Missing RLS
+   <span class="t-path">supabase/migrations/001_init.sql:22</span> (customer_api_keys)
+   <span class="t-green">↳ Fix:</span> Run `shipshield generate-rls` for SQL patch
+
+3. <span class="t-crit">CRITICAL</span> <strong>DB-008</strong> — RLS Trusts Mutable user_metadata
+   <span class="t-path">supabase/migrations/001_init.sql:17</span> (Self-admin hijack)
+
+4. <span class="t-crit">CRITICAL</span> <strong>BILL-001</strong> — Unverified Stripe Webhook
+   <span class="t-path">app/api/webhooks/stripe/route.ts:1</span> (1-curl Pro upgrade)
+
+5. <span class="t-high">[HIGH]</span>   <strong>AI-004</strong> — Client-Controlled Model Selection
+<span class="t-dim">──────────────────────────────────────────────────────</span>
+Verdict: <strong>DO NOT SHIP (9 Critical, 8 High)</strong>
+✔ Auto-generated RLS lockdown SQL + Executive PDF ready.</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Browser Demo -->
+    <section class="playground-section" id="live-demo">
+      <div class="wrap">
+        <div class="section-intro">
+          <div class="section-kicker">Interactive In-Browser Preview</div>
+          <h2>Paste a route, SQL migration, or .env snippet to see what ShipShield catches.</h2>
+          <p class="section-sub">
+            Runs 100% client-side in your browser tab (zero network calls). Switch between real defects found in AI-generated SaaS apps or edit the code directly.
+          </p>
+        </div>
+
+        <div class="preset-tabs" role="tablist">
+          <button type="button" class="preset-tab active" id="presetTabAi" data-preset="ai">Preset 1: Next.js OpenAI Route</button>
+          <button type="button" class="preset-tab" id="presetTabSql" data-preset="sql">Preset 2: Supabase RLS Migration</button>
+          <button type="button" class="preset-tab" id="presetTabBilling" data-preset="billing">Preset 3: Stripe Webhook &amp; Client Bundle</button>
+          <button type="button" class="preset-tab" id="presetTabClean" data-preset="clean">Preset 4: Hardened Production Route</button>
+        </div>
+
+        <div class="workbench">
+          <div class="editor-pane">
+            <div class="pane-topbar">
+              <span id="editorFilename" class="mono">app/api/chat/route.ts</span>
+              <span>Live Client-Side Preview Engine</span>
+            </div>
+            <textarea id="liveCodeInput" spellcheck="false" aria-label="Code snippet to audit"></textarea>
+          </div>
+
+          <div class="results-pane">
+            <div class="pane-topbar">
+              <span>Instant Audit Verdict</span>
+              <span id="liveBlastTotal" class="mono">Est. 24h Exposure: $0</span>
+            </div>
+            <div class="results-summary">
+              <span id="liveScorePill" class="live-score-pill score-bad">Score: 18/100 (DO NOT SHIP)</span>
+              <span id="liveIssueCount" style="font-size:13px;font-weight:600;">4 vulnerabilities detected</span>
+            </div>
+            <div class="live-findings-list" id="liveFindingsList"></div>
+            <div class="unlock-bar">
+              <span>Full CLI audits <strong>entire repos + cross-file SQL migrations + live URLs</strong> (46 rules).</span>
+              <a href="#pricing" class="btn btn-primary" style="padding:7px 13px;font-size:12.5px;" id="demoUnlockBtn">Get Full Kit — $29</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 High-Stakes Pillars -->
+    <section class="forensic-section" id="what-it-catches">
+      <div class="wrap">
+        <div class="section-intro">
+          <div class="section-kicker">46 Purpose-Built Engineering Checks</div>
+          <h2>Built specifically for the Next.js + Supabase + Stripe + LLM stack.</h2>
+          <p class="section-sub">
+            Generic dependency scanners (`npm audit`) only check outdated npm versions. They never notice when your `/api/chat` route has no auth check or your `customer_api_keys` table forgot Row-Level Security.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div class="pillar-metric">Risk: $1,200–$8,500 / night</div>
+            <h3>AI &amp; LLM Wallet-Drain Bombs</h3>
+            <p>
+              Detects unauthenticated OpenAI, Anthropic, Gemini, and Vercel AI SDK (`streamText` / `generateText`) routes, missing rate limiters, omitted `max_tokens` caps, client-spoofed `body.model` upgrades, and `role: "system"` prompt injection sinks.
+            </p>
+            <div class="pillar-rules">Rules AI-001 to AI-006 + Drop-in Cost Guard</div>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-metric">Risk: 1-curl full DB dump</div>
+            <h3>Stateful Supabase RLS &amp; Auth Hijacks</h3>
+            <p>
+              Correlates `CREATE TABLE` across your entire `supabase/migrations/*.sql` history against `ENABLE ROW LEVEL SECURITY` and `CREATE POLICY`. Catches `USING (true)` leaks, un-locked `SECURITY DEFINER` RPCs, and `user_metadata` self-admin escalation.
+            </p>
+            <div class="pillar-rules">Rules DB-001 to DB-010 + Auto-SQL Generator</div>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-metric">Risk: 100% free Pro upgrades</div>
+            <h3>Webhook Forgery &amp; Bundle Leaks</h3>
+            <p>
+              Catches Stripe and LemonSqueezy webhooks parsing `req.json()` without HMAC/signature verification, missing `event.id` replay deduplication, client-controlled checkout prices, `NEXT_PUBLIC_` secret leaks, and downloadable `.js.map` source maps.
+            </p>
+            <div class="pillar-rules">Rules SEC-001..006, BILL-001..005, LIVE-001..006</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inside the Bundle -->
+    <section class="bundle-section" id="inside-bundle">
+      <div class="wrap">
+        <div class="section-intro">
+          <div class="section-kicker">Not Just Warnings — Instant Fixes</div>
+          <h2>Everything inside your `ShipShield-v1.0.0.zip` download.</h2>
+          <p class="section-sub">
+            100% readable, zero-dependency ESM source code (`node >= 18`) plus five copy-paste production hardening modules you can deploy in minutes.
+          </p>
+        </div>
+
+        <div class="bundle-layout">
+          <pre class="file-tree mono"><code>ShipShield-v1.0.0/
+├── shipshield                  # macOS / Linux instant CLI
+├── shipshield.cmd              # Windows instant CLI
+├── bin/shipshield.mjs          # Core CLI (scan, probe, generate-rls)
+├── src/
+│   ├── engine.mjs              # Multi-pass repo &amp; stack analyzer
+│   ├── rules.mjs               # Static &amp; boundary rules + redaction
+│   ├── rls-analyzer.mjs        # Stateful cross-migration SQL parser
+│   ├── live-probe.mjs          # Passive live URL surface checker
+│   ├── report-html.mjs         # Executive &amp; White-Label PDF report
+│   ├── report-sarif-md.mjs     # GitHub Security SARIF 2.1 + Markdown
+│   └── hook-installer.mjs      # Sub-second Git pre-commit gate
+├── hardening-kit/
+│   ├── nextjs-llm-cost-guard.ts
+│   ├── stripe-webhook-guard.ts
+│   ├── supabase-rls-lockdown.sql
+│   ├── next-security-headers.mjs
+│   └── github-action-ci.yml
+└── QUICKSTART.md</code></pre>
+
+          <div class="deliverables-list">
+            <div class="deliv-item">
+              <h3>1. Auto-Generated Supabase RLS Migration (`shipshield generate-rls`)</h3>
+              <p>Discovers every unprotected `public` table across your SQL migrations and outputs ready-to-apply `ENABLE ROW LEVEL SECURITY` + owner-scoped `SELECT/INSERT/UPDATE/DELETE` policies automatically.</p>
+            </div>
+            <div class="deliv-item">
+              <h3>2. Drop-In Next.js LLM Spend &amp; Rate-Limit Guard (`nextjs-llm-cost-guard.ts`)</h3>
+              <p>Enforces session auth, sliding-window user/IP rate limits (zero-config memory or Upstash REST), model allowlisting, `maxOutputTokens` ceilings, and a daily USD spend circuit breaker in 10 lines of code.</p>
+            </div>
+            <div class="deliv-item">
+              <h3>3. Stripe &amp; LemonSqueezy Raw-Body Webhook Verifier (`stripe-webhook-guard.ts`)</h3>
+              <p>Eliminates signature verification bugs in Next.js App Router, enforces `crypto.timingSafeEqual` HMAC verification, blocks replay double-crediting, and locks checkout pricing to a server catalog.</p>
+            </div>
+            <div class="deliv-item">
+              <h3>4. Executive HTML &amp; Print-to-PDF Client Audit Reports (`--white-label`)</h3>
+              <p>Freelancers and agencies use `--white-label --agency "Your Studio" --client "Client Inc"` to generate branded executive security reports they bill $300–$750 for as a standalone pre-launch audit.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing-section" id="pricing">
+      <div class="wrap">
+        <div class="section-intro" style="margin: 0 auto; text-align: center;">
+          <div class="section-kicker">One-Time Payment • Zero Subscriptions</div>
+          <h2>Cheaper than 10 minutes of a leaked OpenAI key.</h2>
+          <p class="section-sub">
+            Instant `.zip` download with full local source code, zero cloud lock-in, and perpetual commercial usage rights.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div>
+              <div class="tier-tag">Solo Builder</div>
+              <div class="tier-name">Indie Founder License</div>
+              <p class="tier-desc">For solo developers and SaaS founders hardening their own production apps.</p>
+              <div class="price-amount">
+                <span class="price-dollar">$29</span>
+                <span class="price-term">USD one-time • Unlimited personal apps</span>
+              </div>
+              <ul class="feature-checklist">
+                <li>Full 46-rule offline CLI (`scan`, `probe`, `generate-rls`, `install-hook`)</li>
+                <li>Cross-migration Supabase RLS &amp; Firebase rules analyzer</li>
+                <li>All 5 drop-in production modules in `hardening-kit/`</li>
+                <li>Interactive HTML/PDF, Markdown PR, JSON &amp; GitHub SARIF 2.1 reports</li>
+                <li>Sub-second Git `pre-commit` blocker &amp; GitHub Actions CI template</li>
+              </ul>
+            </div>
+            <a href="https://gumroad.com" data-tier="solo" class="btn btn-dark-solid checkout-trigger" id="buySoloBtn">Get Indie License — $29</a>
+          </div>
+
+          <div class="price-card featured">
+            <div>
+              <div class="tier-tag">Most Popular for Freelancers &amp; Studios</div>
+              <div class="tier-name">Agency &amp; White-Label License</div>
+              <p class="tier-desc">Turn 5-minute vibe-code rescues into $350–$750 branded client security audits.</p>
+              <div class="price-amount">
+                <span class="price-dollar">$59</span>
+                <span class="price-term">USD one-time • Up to 10 team seats</span>
+              </div>
+              <ul class="feature-checklist">
+                <li>Everything in the Indie Founder License (up to 10 team members)</li>
+                <li><strong>Commercial `--white-label` HTML &amp; PDF Client Audit Generator</strong></li>
+                <li>Custom `--agency` and `--client` branding with zero ShipShield watermarks</li>
+                <li>Unlimited commercial audit rights for third-party client repositories</li>
+                <li>Royalty-free license to embed `hardening-kit/` modules into client deliverables</li>
+              </ul>
+            </div>
+            <a href="https://gumroad.com" data-tier="agency" class="btn btn-primary checkout-trigger" id="buyAgencyBtn">Get Agency White-Label — $59</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section" id="faq">
+      <div class="wrap">
+        <div class="section-intro" style="margin: 0 auto; text-align: center;">
+          <div class="section-kicker">Technical FAQ</div>
+          <h2>Straight answers before you buy.</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Does ShipShield ever upload my source code or `.env` keys to a server?</summary>
+            <p>Never. Local repository scans (`shipshield scan`) make zero network calls and contain zero telemetry. Even better, ShipShield has zero third-party `node_modules` dependencies—it runs entirely on Node.js 18+ built-in standard libraries, and every line of source code is readable inside `src/`. Even inside your local HTML reports, detected API keys are automatically middle-redacted (`sk-proj-9a8b••••••••5c4d`).</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Which frameworks, databases, and operating systems are supported?</summary>
+            <p>ShipShield runs natively on macOS, Windows, and Linux with Node.js 18 or newer. Its rules are tuned for Next.js (App &amp; Pages Router), React/Vite, Remix, SvelteKit, Node/Express/Hono, Supabase (SQL migrations, RLS, Storage, RPCs), Firebase (`firestore.rules`), Prisma, Stripe, LemonSqueezy, OpenAI, Anthropic, Google Gemini, and the Vercel AI SDK.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>How is this different from `npm audit`, ESLint, or asking Cursor/Claude to check my code?</summary>
+            <p>`npm audit` only checks known CVEs in third-party packages. Asking an LLM to "review my repo for security" misses cross-file SQL migrations, blows past context limits, and burns tokens without deterministic CI enforcement. ShipShield deterministically correlates `CREATE TABLE` vs. `ENABLE ROW LEVEL SECURITY` across all migration files in 35 milliseconds, enforces client/server bundle boundaries, and blocks unsafe commits automatically via `.git/hooks/pre-commit`.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I really charge clients using the $59 Agency White-Label tier?</summary>
+            <p>Yes. Freelancers specializing in Next.js/Supabase or rescuing AI-generated MVPs run `shipshield scan ./client-repo --html audit.html --white-label --agency "Your Name" --client "Client Co"`, export to PDF in one click, and deliver a prioritized Executive Security Assessment + remediation sprint. One client audit pays for the license 6x–12x over.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <div><strong>ShipShield v1.0.0</strong> — Offline Pre-Launch Security, RLS &amp; AI Cost-Bomb Auditor.</div>
+      <div>100% Local Execution • Zero Telemetry • Instant Digital Delivery</div>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * ========================================================================
+     * STORE CHECKOUT CONFIGURATION (Update once with your Gumroad / LemonSqueezy URL)
+     * ========================================================================
+     */
+    const SHIPSHIELD_STORE_CONFIG = {
+      soloCheckoutUrl: 'https://gumroad.com/l/shipshield',
+      agencyCheckoutUrl: 'https://gumroad.com/l/shipshield'
+    };
+
+    document.querySelectorAll('.checkout-trigger').forEach((el) => {
+      const tier = el.getAttribute('data-tier');
+      const targetUrl =
+        tier === 'agency'
+          ? SHIPSHIELD_STORE_CONFIG.agencyCheckoutUrl
+          : SHIPSHIELD_STORE_CONFIG.soloCheckoutUrl;
+      el.setAttribute('href', targetUrl);
+    });
+
+    // Copy CLI command button
+    const copyCliBtn = document.getElementById('copyCliCmdBtn');
+    if (copyCliBtn) {
+      copyCliBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText('./shipshield scan ./my-saas --html audit-report.html');
+          copyCliBtn.textContent = 'Copied!';
+          setTimeout(() => { copyCliBtn.textContent = 'Copy'; }, 1500);
+        } catch {}
+      });
+    }
+
+    // Interactive Client-Side Browser Scanner Presets & Live Engine
+    const PRESETS = {
+      ai: {
+        filename: 'app/api/chat/route.ts',
+        code: `import OpenAI from 'openai';
+
+const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+
+export async function POST(req: Request) {
+  const body = await req.json();
+
+  // No session auth check, no rate limit, client picks model, no max_tokens!
+  const res = await openai.chat.completions.create({
+    model: body.model || 'gpt-4o-mini',
+    messages: [
+      { role: 'system', content: \`Assistant for \${body.orgPrompt}\` },
+      ...body.messages
+    ]
+  });
+
+  return Response.json(res.choices[0].message, {
+    headers: { 'Access-Control-Allow-Origin': '*' }
+  });
+}`
+      },
+      sql: {
+        filename: 'supabase/migrations/001_init.sql',
+        code: `CREATE TABLE public.profiles (
+  id uuid PRIMARY KEY,
+  email text NOT NULL,
+  plan text DEFAULT 'free',
+  credits int DEFAULT 20
+);
+
+ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
+
+-- Trap 1: Exposes every user email & credit balance publicly!
+CREATE POLICY "Public profiles" ON public.profiles
+  FOR SELECT USING (true);
+
+-- Trap 2: Users can edit user_metadata from browser DevTools to become admin!
+CREATE POLICY "Admin edit" ON public.profiles
+  FOR UPDATE TO authenticated
+  USING ((auth.jwt() -> 'user_metadata' ->> 'role') = 'admin');
+
+-- Trap 3: Table in public schema with NO Row-Level Security enabled!
+CREATE TABLE public.customer_api_keys (
+  id uuid PRIMARY KEY,
+  user_id uuid NOT NULL,
+  secret_hash text NOT NULL
+);`
+      },
+      billing: {
+        filename: 'app/api/webhooks/stripe/route.ts',
+        code: `'use client';
+// Client bundle leak + forged webhook example:
+const adminKey = process.env.NEXT_PUBLIC_SUPABASE_SERVICE_ROLE_KEY;
+
+export async function POST(req: Request) {
+  // Missing stripe.webhooks.constructEvent raw-body HMAC verification!
+  const event = await req.json();
+  if (event.type === 'checkout.session.completed') {
+    await db.from('subscriptions').update({ plan: 'pro', credits: 9999 });
+  }
+  return Response.json({ received: true });
+}`
+      },
+      clean: {
+        filename: 'app/api/chat/route.ts (Hardened with ShipShield Kit)',
+        code: `import OpenAI from 'openai';
+import { enforceLlmCostGuard } from '@/lib/nextjs-llm-cost-guard';
+
+const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+
+export async function POST(req: Request) {
+  const guard = await enforceLlmCostGuard(req, () => getUser(req), {
+    allowedModels: ['gpt-4o-mini'] as const,
+    defaultModel: 'gpt-4o-mini',
+    maxOutputTokens: 800,
+    dailyBudgetCapUSD: 25
+  });
+  if (guard instanceof Response) return guard;
+
+  const res = await openai.chat.completions.create({
+    model: guard.model,
+    max_tokens: guard.maxOutputTokens,
+    messages: [{ role: 'system', content: 'You are a concise coding assistant.' }, ...guard.messages]
+  });
+
+  return Response.json(res.choices[0].message);
+}`
+      }
+    };
+
+    function runBrowserPreviewAudit(code) {
+      const findings = [];
+      const hasLlm = /\b(?:openai\.chat\.completions\.create|anthropic\.messages\.create|generateText|streamText|generateContent)\b/.test(code);
+
+      if (/\b(?:NEXT_PUBLIC|VITE|EXPO_PUBLIC)_[A-Z0-9_]*(?:SERVICE_ROLE|SECRET|OPENAI|STRIPE_SK)\b/.test(code)) {
+        findings.push({
+          id: 'SEC-001',
+          sev: 'CRITICAL',
+          blast: 5000,
+          title: 'Privileged Secret Exposed via Public Client Prefix',
+          fix: 'Remove NEXT_PUBLIC_/VITE_ prefix, rotate key immediately, and isolate to server-only handlers.'
+        });
+      }
+      if (/\bsk-(?:proj-|ant-|live_)[A-Za-z0-9_-]{12,}\b/.test(code)) {
+        findings.push({
+          id: 'SEC-002',
+          sev: 'CRITICAL',
+          blast: 4500,
+          title: 'Hardcoded Live API Credential in Source',
+          fix: 'Revoke credential and move to untracked .env.local / encrypted deployment secrets.'
+        });
+      }
+      if (hasLlm && !/\b(?:getUser|auth\s*\(\)|getServerSession|enforceLlmCostGuard|requireAuth|jwtVerify)\b/.test(code)) {
+        findings.push({
+          id: 'AI-001',
+          sev: 'CRITICAL',
+          blast: 4800,
+          title: 'Unauthenticated AI / LLM Endpoint (Wallet-Drain Vector)',
+          fix: 'Verify user session or wrap route with hardening-kit/nextjs-llm-cost-guard.ts.'
+        });
+      }
+      if (hasLlm && !/\b(?:rateLimit|Ratelimit|checkRateLimit|enforceLlmCostGuard)\b/.test(code)) {
+        findings.push({
+          id: 'AI-002',
+          sev: 'HIGH',
+          blast: 2400,
+          title: 'LLM Endpoint Missing Rate Limiter & Daily Spend Cap',
+          fix: 'Enforce per-user/IP sliding window + daily USD circuit breaker.'
+        });
+      }
+      if (hasLlm && !/\b(?:max_tokens|maxOutputTokens|maxCompletionTokens)\s*:/.test(code)) {
+        findings.push({
+          id: 'AI-003',
+          sev: 'HIGH',
+          blast: 1200,
+          title: 'Unbounded Output Tokens (3x–5x Output Billing Amplification)',
+          fix: 'Set explicit max_tokens / maxOutputTokens ceiling on every LLM call.'
+        });
+      }
+      if (hasLlm && /model\s*:\s*body\.model/.test(code) && !/ALLOWED_MODELS|allowedModels/.test(code)) {
+        findings.push({
+          id: 'AI-004',
+          sev: 'HIGH',
+          blast: 3200,
+          title: 'Client-Controlled Model Selection Without Server Allowlist',
+          fix: 'Validate requested model against a frozen server-side allowlist.'
+        });
+      }
+      if (/role\s*:\s*['"]system['"]\s*,\s*content\s*:\s*`[^`]*\$\{/.test(code)) {
+        findings.push({
+          id: 'AI-006',
+          sev: 'HIGH',
+          blast: 1800,
+          title: 'Untrusted Input Interpolated into System Prompt',
+          fix: 'Keep system instructions static; isolate user data inside role: "user".'
+        });
+      }
+      if (/checkout\.session\.completed|customer\.subscription/.test(code) && !/constructEvent|timingSafeEqual/.test(code)) {
+        findings.push({
+          id: 'BILL-001',
+          sev: 'CRITICAL',
+          blast: 5000,
+          title: 'Unverified Payment Webhook (1-curl Free Plan Upgrade)',
+          fix: 'Verify raw req.text() body with stripe.webhooks.constructEvent or HMAC timingSafeEqual.'
+        });
+      }
+      if (/['"]use client['"]/.test(code) && /\.update\s*\(\s*\{[^}]*\b(?:plan|credits|role|is_pro)\s*:/.test(code)) {
+        findings.push({
+          id: 'BILL-004',
+          sev: 'CRITICAL',
+          blast: 6000,
+          title: 'Client-Side Mutation of Plan / Credit Balance',
+          fix: 'Revoke client UPDATE privileges on billing columns; mutate only in verified server webhooks.'
+        });
+      }
+      if (/Access-Control-Allow-Origin['"]\s*:\s*['"]\*/.test(code)) {
+        findings.push({
+          id: 'WEB-002',
+          sev: 'HIGH',
+          blast: 1500,
+          title: 'Wildcard CORS Policy (`Access-Control-Allow-Origin: *`)',
+          fix: 'Restrict CORS origin to your explicit production domain.'
+        });
+      }
+
+      // SQL RLS checks in browser preview
+      const createdTables = [...code.matchAll(/CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?(?:public\.)?([a-z0-9_]+)/gi)].map((m) => m[1].toLowerCase());
+      for (const tbl of createdTables) {
+        const rlsRe = new RegExp('ALTER\\\\s+TABLE\\\\s+(?:public\\\\.)?' + tbl + '\\\\s+ENABLE\\\\s+ROW\\\\s+LEVEL\\\\s+SECURITY', 'i');
+        if (!rlsRe.test(code)) {
+          findings.push({
+            id: 'DB-001',
+            sev: 'CRITICAL',
+            blast: 9000,
+            title: `Table "public.${tbl}" Missing ENABLE ROW LEVEL SECURITY`,
+            fix: `Exposed via PostgREST + anon key! Run \`shipshield generate-rls\` to generate lockdown policies.`
+          });
+        }
+      }
+      if (/FOR\s+SELECT\s+USING\s*\(\s*true\s*\)/i.test(code) && /profiles|users|orders|subscriptions|keys/i.test(code)) {
+        findings.push({
+          id: 'DB-004',
+          sev: 'CRITICAL',
+          blast: 9500,
+          title: 'World-Readable RLS Policy (`USING (true)`) on Sensitive Table',
+          fix: 'Scope SELECT policy strictly to `TO authenticated USING ((select auth.uid()) = id)`.'
+        });
+      }
+      if (/user_metadata/i.test(code) && /CREATE\s+POLICY/i.test(code)) {
+        findings.push({
+          id: 'DB-008',
+          sev: 'CRITICAL',
+          blast: 8500,
+          title: 'RLS Policy Trusts Client-Writable JWT `user_metadata`',
+          fix: 'Users can call supabase.auth.updateUser() to self-promote to admin! Use immutable `app_metadata`.'
+        });
+      }
+
+      return findings;
+    }
+
+    const codeInput = document.getElementById('liveCodeInput');
+    const filenameEl = document.getElementById('editorFilename');
+    const scorePill = document.getElementById('liveScorePill');
+    const countEl = document.getElementById('liveIssueCount');
+    const blastEl = document.getElementById('liveBlastTotal');
+    const listEl = document.getElementById('liveFindingsList');
+    const presetBtns = document.querySelectorAll('.preset-tab');
+
+    function updateLiveAudit() {
+      const code = codeInput.value;
+      const findings = runBrowserPreviewAudit(code);
+      const deduction = findings.reduce((sum, f) => sum + (f.sev === 'CRITICAL' ? 24 : 12), 0);
+      const score = Math.max(0, 100 - deduction);
+      const blast = findings.reduce((sum, f) => sum + f.blast, 0);
+
+      blastEl.textContent = `Est. 24h Exposure: $${blast.toLocaleString('en-US')}${blast > 0 ? '+' : ''}`;
+      countEl.textContent =
+        findings.length === 0
+          ? '0 vulnerabilities detected'
+          : `${findings.length} vulnerability${findings.length === 1 ? '' : 'ies'} detected`;
+
+      if (findings.length === 0) {
+        scorePill.className = 'live-score-pill score-good';
+        scorePill.textContent = 'Score: 100/100 (GRADE A+ — CLEARED TO SHIP)';
+        listEl.innerHTML = `
+          <div class="live-finding-item" style="background:var(--emerald-soft);border-color:hsl(152,62%,80%);">
+            <div class="lf-title" style="color:var(--emerald-ink);">All Preview Checks Passed</div>
+            <div class="lf-fix" style="color:var(--emerald-ink);">Authentication, rate limiting, model allowlisting, and token bounds are properly enforced in this snippet.</div>
+          </div>`;
+        return;
+      }
+
+      scorePill.className = 'live-score-pill score-bad';
+      scorePill.textContent = `Score: ${score}/100 (${score < 50 ? 'GRADE F — DO NOT SHIP' : 'HIGH RISK'})`;
+
+      listEl.innerHTML = findings
+        .map(
+          (f) => `
+          <div class="live-finding-item">
+            <div class="lf-top">
+              <span class="lf-badge ${f.sev === 'CRITICAL' ? 'lf-crit' : 'lf-high'}">${f.sev} • ${f.id}</span>
+              <span class="mono" style="color:var(--ink-muted-light);">$${f.blast.toLocaleString('en-US')}+ risk</span>
+            </div>
+            <div class="lf-title">${f.title}</div>
+            <div class="lf-fix"><strong>Fix:</strong> ${f.fix}</div>
+          </div>`
+        )
+        .join('');
+    }
+
+    function loadPreset(key) {
+      const p = PRESETS[key];
+      if (!p) return;
+      filenameEl.textContent = p.filename;
+      codeInput.value = p.code;
+      updateLiveAudit();
+    }
+
+    presetBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        presetBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        loadPreset(btn.getAttribute('data-preset'));
+      });
+    });
+
+    codeInput.addEventListener('input', updateLiveAudit);
+    loadPreset('ai');
+  </script>
+</body>
+</html>
