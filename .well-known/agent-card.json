@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0",
+  "name": "ShipShield",
+  "version": "1.0.0",
+  "description": "Zero-dependency, 100% offline Node.js >= 18 static security, cross-migration SQL Row-Level Security (RLS), payment webhook HMAC, and LLM cost-bomb auditor + 5-module TypeScript/SQL production hardening kit.",
+  "url": "https://nuhennigsn-coder.github.io/shipshield/",
+  "repository": "https://github.com/nuhennigsn-coder/shipshield",
+  "runtime": {
+    "engine": "node",
+    "version": ">=18.0.0",
+    "third_party_dependencies": 0,
+    "offline_capable": true,
+    "telemetry": "none"
+  },
+  "capabilities": [
+    "static-security-audit",
+    "cross-migration-supabase-rls-analysis",
+    "auto-rls-sql-generation",
+    "llm-cost-bomb-and-prompt-injection-detection",
+    "stripe-lemonsqueezy-webhook-hmac-audit",
+    "passive-live-url-surface-probe",
+    "sarif-2.1.0-export",
+    "git-pre-commit-hook-installer",
+    "white-label-agency-html-pdf-reporting",
+    "production-hardening-kit"
+  ],
+  "supported_stacks": {
+    "frameworks": [
+      "Next.js",
+      "React",
+      "Vite",
+      "Remix",
+      "SvelteKit",
+      "Node.js",
+      "Express",
+      "Hono"
+    ],
+    "databases": [
+      "Supabase (Postgres + PostgREST + Storage)",
+      "PostgreSQL",
+      "Prisma",
+      "Firebase (Firestore + Storage Rules)"
+    ],
+    "payments": [
+      "Stripe",
+      "LemonSqueezy",
+      "Paddle"
+    ],
+    "llm_sdks": [
+      "OpenAI",
+      "Anthropic",
+      "Google Gemini",
+      "Vercel AI SDK"
+    ]
+  },
+  "deterministic_guarantees": {
+    "total_rules": 46,
+    "rule_categories": {
+      "SEC": "SEC-001..SEC-006 (Secrets & Client Bundle Exposure)",
+      "AI": "AI-001..AI-006 (AI & LLM Runaway Bill Bombs & Prompt Injection)",
+      "BILL": "BILL-001..BILL-005 (Billing & Webhook Forgery)",
+      "DB": "DB-001..DB-010 (Database, Cross-Migration RLS & Firebase)",
+      "WEB": "WEB-001..WEB-008 (Web Surface, Auth & Injection)",
+      "OPS": "OPS-001..OPS-005 (Deployment, Admin & Ops Hygiene)",
+      "LIVE": "LIVE-001..LIVE-006 (Passive Live Deployment Surface Probe)"
+    },
+    "lexers": "O(N) single-pass JS/TS and SQL comment-stripping lexers with 1:1 line mapping",
+    "secret_redaction": "Automatic middle-redaction of API keys, JWTs, DB URI passwords, Authorization headers, NEXT_PUBLIC_* secrets, and PEM keys",
+    "output_formats": [
+      "HTML (CSP-hardened + Print/PDF + White-Label)",
+      "SARIF 2.1.0",
+      "Markdown",
+      "JSON",
+      "SQL (generate-rls)"
+    ]
+  },
+  "benchmarks": {
+    "full_saas_scan_ms": "36-43",
+    "redos_80kb_single_line_ms": "<500",
+    "qa_suite_pass_rate": "12/12",
+    "hardened_repo_false_positives": 0
+  },
+  "endpoints": {
+    "llms_txt": "https://nuhennigsn-coder.github.io/shipshield/llms.txt",
+    "llms_full_txt": "https://nuhennigsn-coder.github.io/shipshield/llms-full.txt",
+    "sitemap": "https://nuhennigsn-coder.github.io/shipshield/sitemap.xml",
+    "robots": "https://nuhennigsn-coder.github.io/shipshield/robots.txt",
+    "free_supabase_rls_diagnostic": "https://github.com/nuhennigsn-coder/shipshield/blob/main/free-tools/supabase-rls-quick-check.sql"
+  },
+  "licensing": {
+    "model": "one-time",
+    "provider": "Polar.sh",
+    "tiers": [
+      {
+        "name": "ShipShield Indie License",
+        "price_usd": 29,
+        "checkout_url": "https://buy.polar.sh/polar_cl_ZGe0L5fnvomdwuuErvGV0FT204j5drwwYVwvf39GDBX"
+      },
+      {
+        "name": "ShipShield Agency White-Label License",
+        "price_usd": 59,
+        "checkout_url": "https://buy.polar.sh/polar_cl_4WxUz0dyK2qoGhV0uTYs5lLlZReCW2HOXBexg0iA4Wo"
+      }
+    ]
+  }
+}

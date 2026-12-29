@@ -1,8 +1,29 @@
-# ShipShield — Offline Pre-Launch Security, Supabase RLS & AI Cost-Bomb Auditor
+<p align="center">
+  <a href="https://nuhennigsn-coder.github.io/shipshield/">
+    <img src="./assets/logo-full.svg" alt="ShipShield — Offline Pre-Launch Security, Supabase RLS & AI Cost-Bomb Auditor" width="260" />
+  </a>
+</p>
 
-![ShipShield Cover](./cover.jpg)
+<h1 align="center">ShipShield — Offline Pre-Launch Security, Supabase RLS &amp; AI Cost-Bomb Auditor</h1>
 
-**[Try the Live Interactive Browser Scanner Playground →](https://nuhennigsn-coder.github.io/shipshield/)**
+<p align="center">
+  <a href="https://nuhennigsn-coder.github.io/shipshield/">
+    <img src="./assets/og-math-banner.png" alt="ShipShield 3D Mathematical Geodesic Shield Vault" width="840" />
+  </a>
+</p>
+
+<p align="center">
+  <strong><a href="https://nuhennigsn-coder.github.io/shipshield/">Launch the Live 3D Interactive Browser Scanner Playground →</a></strong>
+  <br />
+  <sub>
+    AI Agent Specs:
+    <a href="./llms.txt"><code>llms.txt</code></a> ·
+    <a href="./llms-full.txt"><code>llms-full.txt</code> (46-Rule Reference)</a> ·
+    <a href="./.well-known/agent-card.json"><code>agent-card.json</code></a>
+  </sub>
+</p>
+
+---
 
 AI coding assistants (Cursor, Claude Code, Bolt, Lovable, v0) help you ship features 5x faster—and silently leave **$5,000 overnight LLM billing bombs**, **wide-open Supabase tables**, **forgeable Stripe/LemonSqueezy webhooks**, and **`NEXT_PUBLIC_` secret leaks** in your production tree.
 
@@ -24,7 +45,7 @@ Want a quick sanity check on a live Supabase database right now? Run [`free-tool
 | Capability | Free SQL Query | **ShipShield v1.0.0 Full Kit ($29 / $59)** |
 | :--- | :---: | :---: |
 | Live `pg_tables` / `pg_policies` SQL Editor check | Yes | Yes |
-| **Offline Pre-Push Multi-File SQL Migration Parser (`DB-001..010`)** | — | **Yes (~35ms local scan)** |
+| **Offline Pre-Push Multi-File SQL Migration Parser (`DB-001..010`)** | — | **Yes (~36ms local scan)** |
 | **1-Command Custom RLS Patch Generator (`shipshield generate-rls`)** | — | **Yes** |
 | **AI / LLM Wallet-Drain Detector (`AI-001..006`: Auth, Rate Limit, `max_tokens`, Model Allowlist)** | — | **Yes** |
 | **Stripe & LemonSqueezy Raw-Body Webhook Forgery & Replay Checks (`BILL-001..005`)** | — | **Yes** |
@@ -35,8 +56,10 @@ Want a quick sanity check on a live Supabase database right now? Run [`free-tool
 
 ---
 
-## Interactive Browser Demo & Download
+## Interactive 3D Browser Demo & Instant Download
 
-Test sample vulnerable Next.js routes, Supabase migrations, and Stripe webhooks directly in your browser (100% client-side, no login required):
+Test sample vulnerable Next.js routes, Supabase migrations, and Stripe webhooks directly in your browser (100% client-side, zero network calls, no login required):
 
-👉 **[https://nuhennigsn-coder.github.io/shipshield/](https://nuhennigsn-coder.github.io/shipshield/)**
+- **Live Interactive Scanner & 3D Showcase**: [https://nuhennigsn-coder.github.io/shipshield/](https://nuhennigsn-coder.github.io/shipshield/)
+- **Indie Founder License ($29 one-time)**: [Instant Download via Polar.sh](https://buy.polar.sh/polar_cl_ZGe0L5fnvomdwuuErvGV0FT204j5drwwYVwvf39GDBX)
+- **Agency & White-Label License ($59 one-time)**: [Instant Download via Polar.sh](https://buy.polar.sh/polar_cl_4WxUz0dyK2qoGhV0uTYs5lLlZReCW2HOXBexg0iA4Wo)
